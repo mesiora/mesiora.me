@@ -11,7 +11,7 @@ import { cvPdf, portfolioPdf, profile } from '~/data/site'
       <NuxtLink to="/#work">Work</NuxtLink>
       <NuxtLink to="/#side-projects">Side projects</NuxtLink>
       <NuxtLink to="/#timeline">Timeline</NuxtLink>
-      <a v-if="cvPdf" :href="cvPdf">CV</a>
+      <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="btn btn--solid hidden sm:inline-flex" :href="`mailto:${profile.email}`">Email me</a>
     </nav>
   </header>
@@ -28,8 +28,8 @@ import { cvPdf, portfolioPdf, profile } from '~/data/site'
       <div class="flex flex-wrap gap-x-6 gap-y-2">
         <a :href="profile.github">GitHub</a>
         <a :href="profile.teamPage">Outsourcify team page</a>
-        <a v-if="cvPdf" :href="cvPdf">CV (PDF)</a>
-        <a v-if="portfolioPdf" :href="portfolioPdf">Portfolio (PDF)</a>
+        <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
+        <a v-if="portfolioPdf" :href="portfolioPdf" target="_blank" rel="noopener">Portfolio (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   </footer>

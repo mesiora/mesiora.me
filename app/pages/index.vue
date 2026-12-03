@@ -21,8 +21,8 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn--solid" :href="`mailto:${profile.email}`">Email me</a>
         <a class="btn" :href="profile.github">GitHub</a>
-        <a v-if="cvPdf" class="btn" :href="cvPdf">Download CV</a>
-        <a v-if="portfolioPdf" class="btn" :href="portfolioPdf">Portfolio PDF</a>
+        <a v-if="cvPdf" class="btn" :href="cvPdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in a new tab)</span></a>
+        <a v-if="portfolioPdf" class="btn" :href="portfolioPdf" target="_blank" rel="noopener">Portfolio PDF<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
