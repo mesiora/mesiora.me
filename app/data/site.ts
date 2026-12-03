@@ -112,7 +112,7 @@ export const projects: Project[] = [
     role: 'Primary developer for six years',
     line: 'The system 10,000+ students and staff use to register, see grades and run the semester.',
     built: [
-      'Gateway API, admin, public website and student portal',
+      'Portal login, registration front and back ends, STAT',
       'Schedules, grades, messaging, permissions and an admin CMS',
       'Single sign-on to other university systems, trial grade calculation, room availability',
       'Day-to-day running for 1,000+ daily users, 10,000+ during registration',
@@ -121,22 +121,22 @@ export const projects: Project[] = [
     numbers: ['1,000+ daily users (10,000+ during registration)', '4,208 commits', '80–97% of each repo’s commits'],
     cv: [
       'Built and runs the platform students and staff use to register, see grades and run the semester: 1,000+ users a day, 10,000+ during registration.',
-      'Its Flask gateway serves the student portal, admin and public website, and seven other university apps sign in through its JWT login. Has reviewed other developers’ code on it since 2026. 80–97% of each repo’s commits.',
+      'Maintains the portal login, registration front and back ends and STAT; 7+ other university apps are reached through the same login. Has reviewed other developers’ code on it since 2026. 80–97% of each repo’s commits.',
     ],
     study: {
       job:
         'Mae Fah Luang University runs its semester on this platform: students register for courses, see their schedules and grades and message staff, and staff run the admin and the content. I have been its primary developer since 2020, with 80–97% of the commits in each repo.',
       notes: [
-        { title: 'One gateway in front of everything', text: 'A Python gateway (Flask on uWSGI) serves the student portal, the admin and the public website, and seven other university apps sign in through its JWT login. Every change has to keep working for all of them.' },
-        { title: 'Changing it without breaking it', text: 'In 2026 I designed how the university’s OAuth sign-in can be added while the apps already on the gateway keep their JWT login. It ships once the university is ready.' },
+        { title: 'One login in front of everything', text: 'Students and staff sign in once at the portal, then reach registration, STAT and 7+ other university apps. Every change to the login has to keep working for all of them.' },
+        { title: 'Changing it without breaking it', text: 'In 2026 I designed how the university’s OAuth sign-in can be added while the apps already behind the portal keep their JWT login. It ships once the university is ready.' },
         { title: 'Six years on one platform', text: 'I have run it through every registration period since 2020, and in 2026 I also review other developers’ code on it.' },
       ],
-      systemNote: 'The parts I keep working day to day.',
+      systemNote: 'My team maintains the portal login, registration and STAT. The other apps only share the login.',
       system: [
         { label: 'People', parts: ['Students', 'Staff'] },
-        { label: 'Front ends', parts: ['Student portal (Nuxt)', 'Admin and CMS', 'Public website', 'MIS'] },
-        { label: 'Gateway', parts: ['Gateway API (Python 3.8, Flask, uWSGI)'] },
-        { label: 'Connected', parts: ['Seven other university apps (JWT login)', 'Single sign-on to university systems'] },
+        { label: 'Sign-in', parts: ['Portal login'] },
+        { label: 'We maintain', parts: ['Registration front end', 'Registration back end', 'STAT'] },
+        { label: 'Same login', parts: ['7+ other university apps'] },
       ],
     },
     link: 'https://outsourcify.net/portfolio/e-registrar-extranet-university-students',
