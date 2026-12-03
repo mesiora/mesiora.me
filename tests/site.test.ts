@@ -75,8 +75,8 @@ test('built files hold no private client names or rate', () => {
   assert.deepEqual(leaks, [])
 })
 
-// Chunk names of a WebP (RIFF) or PNG file, read from the file structure: scanning compressed bytes for text gives
-// false alarms.
+// Chunk names of a WebP (RIFF), PNG or AVIF file, read from the file structure: scanning compressed bytes for text
+// gives false alarms.
 function chunks(buf: Buffer): string[] {
   const out: string[] = []
   if (buf.toString('latin1', 0, 4) === 'RIFF') {
@@ -86,16 +86,25 @@ function chunks(buf: Buffer): string[] {
     }
   } else if (buf.readUInt32BE(0) === 0x89504e47) {
     for (let i = 8; i + 8 <= buf.length; i += 12 + buf.readUInt32BE(i)) out.push(buf.toString('latin1', i + 4, i + 8))
+  } else if (buf.toString('latin1', 4, 8) === 'ftyp') {
+    // AVIF keeps EXIF and XMP as items typed 'Exif' and 'mime' in its meta box; pixels sit in mdat, so meta is safe to scan.
+    for (let i = 0, n; i + 8 <= buf.length; i += n) {
+      n = buf.readUInt32BE(i)
+      const type = buf.toString('latin1', i + 4, i + 8)
+      out.push(type)
+      if (type === 'meta') out.push(...['Exif', 'mime'].filter((t) => buf.subarray(i, i + n).includes(t)))
+      if (n < 8) break // shortcut: size 0 (to end) or 1 (64-bit) only appear on a last mdat, which needs no reading
+    }
   }
   return out
 }
 
 test('pictures carry no metadata and no private name in their file name', () => {
-  const pictures = files.filter((f) => /\.(png|webp)$/.test(f))
+  const pictures = files.filter((f) => /\.(png|webp|avif)$/.test(f))
   assert.ok(pictures.length > 0)
   // EXIF, XMP and PNG text chunks can hold a camera owner, a prompt or a client name.
   const bad = pictures.filter(
-    (f) => PRIVATE.test(relative(OUT, f)) || chunks(readFileSync(f)).some((c) => /^(EXIF|XMP |tEXt|iTXt|zTXt|eXIf)$/.test(c)),
+    (f) => PRIVATE.test(relative(OUT, f)) || chunks(readFileSync(f)).some((c) => /^(EXIF|XMP |tEXt|iTXt|zTXt|eXIf|Exif|mime)$/.test(c)),
   )
   assert.deepEqual(bad, [])
 })
