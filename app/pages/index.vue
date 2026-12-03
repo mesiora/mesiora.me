@@ -5,6 +5,7 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
 </script>
 
 <template>
+  <Dateline />
   <section class="@container px-5 pt-6 pb-8 sm:px-8 sm:pt-10">
     <h1 class="display">
       <span v-for="l in heroLines" :key="l.text" class="fit" :style="{ '--w': l.w }">{{ l.text + ' ' }}</span>

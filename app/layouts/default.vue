@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { cvPdf, portfolioPdf, profile } from '~/data/site'
+
+const proof = useState('proof', () => false)
 </script>
 
 <template>
@@ -23,6 +25,7 @@ import { cvPdf, portfolioPdf, profile } from '~/data/site'
   <footer class="@container mt-24 border-t px-5 pt-8 pb-6 sm:px-8">
     <p class="text-muted">New role, project or question about one of these systems?</p>
     <a class="display fit mt-2 no-underline hover:text-muted" style="--w: 3.47" :href="`mailto:${profile.email}`">Email me</a>
+    <ClassifiedAd class="mt-8" />
     <div class="mt-6 flex flex-wrap justify-between gap-4 border-t pt-4">
       <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
       <div class="flex flex-wrap gap-x-6 gap-y-2">
@@ -30,7 +33,9 @@ import { cvPdf, portfolioPdf, profile } from '~/data/site'
         <a :href="profile.teamPage">Outsourcify team page</a>
         <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
         <a v-if="portfolioPdf" :href="portfolioPdf" target="_blank" rel="noopener">Portfolio (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
+        <button type="button" class="underline underline-offset-[0.2em]" :aria-pressed="proof" title="Press proof (G)" @click="proof = !proof">Proof</button>
       </div>
     </div>
   </footer>
+  <PressProof />
 </template>
