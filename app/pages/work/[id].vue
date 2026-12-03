@@ -23,6 +23,23 @@ useSeoMeta({ title, ogTitle: title, description: p.line, ogDescription: p.line }
       </h1>
     </section>
 
+    <!-- The plate, set like a newspaper photo: picture on the right eight columns, credit on the left. The credit says
+         it is generated, so no one takes it for a real archive photo of the client. -->
+    <figure v-if="study.plate" class="grid gap-3 px-5 pb-10 sm:px-8 lg:grid-cols-12 lg:gap-x-6">
+      <img
+        :src="`/plates/${p.id}-1152.webp`"
+        :srcset="`/plates/${p.id}-768.webp 768w, /plates/${p.id}-1152.webp 1152w, /plates/${p.id}.webp 1536w`"
+        sizes="(min-width: 1024px) 62vw, 100vw"
+        width="1536"
+        height="1024"
+        :alt="study.plate"
+        class="plate h-auto w-full lg:col-span-8 lg:col-start-5 lg:row-start-1"
+      />
+      <figcaption class="text-muted lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:self-end">
+        Illustration, AI-generated in the style of a 1960s press photo.
+      </figcaption>
+    </figure>
+
     <dl class="meta grid border-y px-5 sm:px-8 lg:grid-cols-12">
       <div class="py-4 lg:col-span-3 lg:pr-5">
         <dt class="text-muted">Role</dt>
@@ -95,6 +112,10 @@ useSeoMeta({ title, ogTitle: title, description: p.line, ogDescription: p.line }
 </template>
 
 <style scoped>
+/* Ink on the page's paper: the picture's light greys take the paper colour instead of sitting on it as a grey box. */
+.plate {
+  mix-blend-mode: multiply;
+}
 .meta > div + div {
   border-top: 1px solid var(--color-ink);
 }

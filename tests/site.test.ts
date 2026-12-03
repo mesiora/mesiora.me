@@ -64,7 +64,7 @@ test('no external link returns 404', async (t) => {
 })
 
 // PDFs are compressed: the PDF tests below check their extracted text instead.
-const BINARY = /\.(woff2?|png|jpe?g|ico|pdf)$/
+const BINARY = /\.(woff2?|png|jpe?g|webp|avif|ico|pdf)$/
 
 test('built files hold no private client names or rate', () => {
   const leaks = files.filter((f) => !BINARY.test(f) && PRIVATE.test(readFileSync(f, 'utf8')))

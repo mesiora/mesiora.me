@@ -100,6 +100,7 @@ export type Project = {
     notes: { title: string; text: string }[]
     systemNote?: string
     system: { label: string; parts: string[] }[]
+    plate?: string // alt text of the retro illustration at /plates/<id>.webp; no client names, the picture is generic
   }
   link?: string
 }
@@ -138,6 +139,7 @@ export const projects: Project[] = [
         { label: 'We maintain', parts: ['Registration front end', 'Registration back end', 'STAT'] },
         { label: 'Same login', parts: ['7+ other university apps'] },
       ],
+      plate: 'Registration day in a big university hall, seen from a balcony: students queue with paper forms at long tables stacked with index cards.',
     },
     link: 'https://outsourcify.net/portfolio/e-registrar-extranet-university-students',
   },
@@ -175,6 +177,7 @@ export const projects: Project[] = [
         { label: 'API', parts: ['Symfony 8, API Platform 4, FrankenPHP on ECS Fargate'] },
         { label: 'Data and output', parts: ['MySQL 8 on RDS', 'Files on S3', 'XML checked against the state XSD', 'PDF print packages'] },
       ],
+      plate: 'High-voltage transmission towers march across a flat plain under a cloudy sky; three men walk along the line.',
     },
   },
   {
@@ -209,6 +212,7 @@ export const projects: Project[] = [
         { label: 'API', parts: ['Business API (Symfony, API Platform, JWT)'] },
         { label: 'Services', parts: ['MySQL', 'Stripe', 'Inquiry-email scanning (IMAP)', 'PDF documents'] },
       ],
+      plate: 'A travel agency office of the past: travellers with suitcases wait at a long counter under a large wall map.',
     },
     link: 'https://outsourcify.net/portfolio/plani-travel-dmc-management-saas',
   },
@@ -243,6 +247,7 @@ export const projects: Project[] = [
         { label: 'Gateways', parts: ['Commercial banks', 'Businesses', 'Central bank'] },
         { label: 'Core', parts: ['Core API (Symfony microservices, API Platform)'] },
       ],
+      plate: 'A massive round vault door stands open in a bank basement; three men in hats walk into the vault.',
     },
   },
   {
@@ -275,6 +280,7 @@ export const projects: Project[] = [
         { label: 'Front end', parts: ['Nuxt 4, Vue 3, TypeScript', 'shadcn-vue, Tailwind 4', 'Pinia'] },
         { label: 'Inside', parts: ['Chart.js dashboards', 'TanStack tables', 'VeeValidate and Zod forms', 'nuxt-auth-utils sessions'] },
       ],
+      plate: 'Spherical gas tanks and pipe racks at a coastal terminal, a tanker moored beyond at sunset; two workers in hard hats walk the pier.',
     },
   },
   {
