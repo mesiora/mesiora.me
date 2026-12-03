@@ -112,7 +112,7 @@ export const projects: Project[] = [
     role: 'Primary developer for six years',
     line: 'The system 10,000+ students and staff use to register, see grades and run the semester.',
     built: [
-      'Portal login, registration front and back ends, STAT',
+      'Portal login and the registration front and back ends',
       'Schedules, grades, messaging, permissions and an admin CMS',
       'Single sign-on to other university systems, trial grade calculation, room availability',
       'Day-to-day running for 1,000+ daily users, 10,000+ during registration',
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     numbers: ['1,000+ daily users (10,000+ during registration)', '4,208 commits', '80–97% of each repo’s commits'],
     cv: [
       'Built and runs the platform students and staff use to register, see grades and run the semester: 1,000+ users a day, 10,000+ during registration.',
-      'Maintains the portal login, registration front and back ends and STAT; 7+ other university apps are reached through the same login. Has reviewed other developers’ code on it since 2026. 80–97% of each repo’s commits.',
+      'Maintains the portal login and the registration front and back ends; 7+ other university apps are reached through the same login. Has reviewed other developers’ code on it since 2026. 80–97% of each repo’s commits.',
     ],
     study: {
       job:
