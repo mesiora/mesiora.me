@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { test } from 'node:test'
 import { extractText, getDocumentProxy } from 'unpdf'
 import { cvCopy, profile, projects, sideProjects, siteUrl } from '../app/data/site.ts'
@@ -22,8 +22,12 @@ const pages = files.filter((f) => f.endsWith('.html'))
 
 // shortcut: regex over attributes, fine for Vue's escaped output; use an HTML parser if pages get hand-written HTML.
 // Absolute links to this site (canonical, og:url, og:image) are checked against the build, so they pass before a deploy.
+// srcset holds a comma-separated list of "url width" pairs: every url in it must exist too.
 const links = (html: string) =>
-  [...html.matchAll(/\s(?:href|src|content)="([^"]*)"/g)].map((m) => m[1]!.replace(siteUrl, '') || '/')
+  [
+    ...[...html.matchAll(/\s(?:href|src|content)="([^"]*)"/g)].map((m) => m[1]!),
+    ...[...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => m[1]!.split(',').map((c) => c.trim().split(/\s+/)[0]!)),
+  ].map((u) => u.replace(siteUrl, '') || '/')
 
 test('every internal link points at a page, file or anchor that exists', () => {
   const broken: string[] = []
@@ -69,6 +73,31 @@ const BINARY = /\.(woff2?|png|jpe?g|webp|avif|ico|pdf)$/
 test('built files hold no private client names or rate', () => {
   const leaks = files.filter((f) => !BINARY.test(f) && PRIVATE.test(readFileSync(f, 'utf8')))
   assert.deepEqual(leaks, [])
+})
+
+// Chunk names of a WebP (RIFF) or PNG file, read from the file structure: scanning compressed bytes for text gives
+// false alarms.
+function chunks(buf: Buffer): string[] {
+  const out: string[] = []
+  if (buf.toString('latin1', 0, 4) === 'RIFF') {
+    for (let i = 12, n; i + 8 <= buf.length; i += 8 + n + (n & 1)) {
+      n = buf.readUInt32LE(i + 4)
+      out.push(buf.toString('latin1', i, i + 4))
+    }
+  } else if (buf.readUInt32BE(0) === 0x89504e47) {
+    for (let i = 8; i + 8 <= buf.length; i += 12 + buf.readUInt32BE(i)) out.push(buf.toString('latin1', i + 4, i + 8))
+  }
+  return out
+}
+
+test('pictures carry no metadata and no private name in their file name', () => {
+  const pictures = files.filter((f) => /\.(png|webp)$/.test(f))
+  assert.ok(pictures.length > 0)
+  // EXIF, XMP and PNG text chunks can hold a camera owner, a prompt or a client name.
+  const bad = pictures.filter(
+    (f) => PRIVATE.test(relative(OUT, f)) || chunks(readFileSync(f)).some((c) => /^(EXIF|XMP |tEXt|iTXt|zTXt|eXIf)$/.test(c)),
+  )
+  assert.deepEqual(bad, [])
 })
 
 test('files git would push hold no private client names or rate', () => {

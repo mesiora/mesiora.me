@@ -9,7 +9,7 @@ const proof = useState('proof', () => false)
 
   <header class="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-3 sm:px-8">
     <NuxtLink to="/" class="font-semibold no-underline">{{ profile.name }}</NuxtLink>
-    <nav aria-label="Sections" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <nav aria-label="Sections" class="flex flex-wrap items-center gap-x-6 gap-y-2 [&>a]:no-underline">
       <NuxtLink to="/#work">Work</NuxtLink>
       <NuxtLink to="/#side-projects">Side projects</NuxtLink>
       <NuxtLink to="/#timeline">Timeline</NuxtLink>

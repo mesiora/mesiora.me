@@ -28,8 +28,9 @@ const time = computed(() => {
 <template>
   <!-- Two lines on phones from the first paint, so filling in the time never moves the page. -->
   <p class="display flex flex-col border-b px-5 py-2 text-[1.05rem] sm:flex-row sm:justify-between sm:gap-6 sm:px-8">
-    <span>Bangkok edition</span>
-    <span v-if="date" class="hidden md:inline">{{ date }}</span>
+    <!-- The sr-only commas keep screen readers from running the three parts together. -->
+    <span>Bangkok edition<span class="sr-only">,</span></span>
+    <span v-if="date" class="hidden md:inline">{{ date }}<span class="sr-only">,</span></span>
     <span>{{ time ?? 'UTC+7' }}</span>
   </p>
 </template>

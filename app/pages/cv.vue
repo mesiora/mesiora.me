@@ -5,6 +5,7 @@ import { cvCopy, profile, projects, sideProjects, siteUrl } from '~/data/site'
 // Client projects sit under the one employer, the usual shape for long agency tenure.
 definePageMeta({ layout: false }) // no site header or footer in the printed CV
 useHead({ title: 'Itsarachon Puansak (Khom), CV' })
+useSeoMeta({ robots: 'noindex' }) // the PDF's source page; the site itself is what search results should show
 </script>
 
 <template>

@@ -6,13 +6,17 @@ import { siteUrl } from '~/data/site'
 const on = useState('proof', () => false)
 
 function onKey(e: KeyboardEvent) {
-  if (e.metaKey || e.ctrlKey || e.altKey) return
-  if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return
+  // Held keys and IME composition would strobe the overlay; typing in a field must never trigger it.
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing) return
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return
   if (e.key === 'g' || e.key === 'G') on.value = !on.value
   else if (e.key === 'Escape') on.value = false
 }
 onMounted(() => window.addEventListener('keydown', onKey))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  document.documentElement.classList.remove('proof')
+})
 watch(on, (v) => document.documentElement.classList.toggle('proof', v))
 
 const today = () => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())
@@ -28,7 +32,11 @@ const today = () => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 's
       <circle cx="20" cy="20" r="11" />
       <path d="M20 0v40M0 20h40" />
     </svg>
-    <p class="slug display">Proof / {{ bare(siteUrl) }} / {{ today() }} / G or Esc to close</p>
+    <!-- Phones have no G or Esc and little width: the short line points back at the Proof button. -->
+    <p class="slug display">
+      Proof<span class="hidden md:inline"> / {{ bare(siteUrl) }} / {{ today() }} / G or Esc to close</span>
+      <span class="md:hidden"> / tap Proof to close</span>
+    </p>
   </div>
 </template>
 
@@ -49,6 +57,15 @@ const today = () => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 's
 .cols span {
   border-inline: 1px solid var(--color-lilac);
   background: rgb(200 192 255 / 0.22);
+}
+/* Twelve columns crush to slivers on a phone: show four, as a narrow page would be set. */
+@media (max-width: 639px) {
+  .cols {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .cols span:nth-child(n + 5) {
+    display: none;
+  }
 }
 .crop {
   position: absolute;
@@ -93,6 +110,12 @@ const today = () => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 's
 }
 .bottom {
   bottom: 0.35rem;
+}
+/* Below 1024px the slug line reaches the middle of the page, where the bottom target would sit under it. */
+@media (max-width: 1023px) {
+  .bottom {
+    display: none;
+  }
 }
 .slug {
   position: absolute;

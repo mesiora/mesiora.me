@@ -8,3 +8,5 @@ dist
 tests/private-markers.txt
 # Working notes stay local: the repo is public.
 PLAN.md
+# Local Claude Code preview config, not part of the site.
+.claude/

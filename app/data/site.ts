@@ -19,6 +19,25 @@ export const profile = {
   languages: 'Thai, English',
 }
 
+// The footer's classified ads (components/ClassifiedAd.vue), one per kind of reader; subject is the email subject.
+export const contactAds = [
+  {
+    title: 'Situations wanted',
+    text: 'Architect or lead developer for a remote team. Ten years building web platforms, now in Symfony and Nuxt; led six services for a central bank. Bangkok, UTC+7: overlaps Europe working hours and US mornings.',
+    subject: 'Remote role',
+  },
+  {
+    title: 'Role in Thailand',
+    text: 'Senior or lead role with a Thai company. Maintains a university platform for 10,000+ students and staff and reviews other developers’ code on it. Thai and English.',
+    subject: 'Role in Thailand',
+  },
+  {
+    title: 'Freelance',
+    text: 'Your web platform built from the first schema to the production cutover, in Symfony and Nuxt. Stays after launch: six years on one university platform.',
+    subject: 'Freelance project',
+  },
+]
+
 // Built by `pnpm pdf` from pages/cv.vue. Set to null to hide every CV link.
 export const cvPdf: string | null = '/khom-cv.pdf'
 // Built by `pnpm pdf` from pages/print.vue. Set to null to hide every portfolio PDF link.
@@ -247,7 +266,7 @@ export const projects: Project[] = [
         { label: 'Gateways', parts: ['Commercial banks', 'Businesses', 'Central bank'] },
         { label: 'Core', parts: ['Core API (Symfony microservices, API Platform)'] },
       ],
-      plate: 'A massive round vault door stands open in a bank basement; three men in hats walk into the vault.',
+      plate: 'A massive round vault door stands open in a bank basement; two men in hats walk into the vault and a third follows.',
     },
   },
   {
@@ -280,7 +299,7 @@ export const projects: Project[] = [
         { label: 'Front end', parts: ['Nuxt 4, Vue 3, TypeScript', 'shadcn-vue, Tailwind 4', 'Pinia'] },
         { label: 'Inside', parts: ['Chart.js dashboards', 'TanStack tables', 'VeeValidate and Zod forms', 'nuxt-auth-utils sessions'] },
       ],
-      plate: 'Spherical gas tanks and pipe racks at a coastal terminal, a tanker moored beyond at sunset; two workers in hard hats walk the pier.',
+      plate: 'Spherical gas tanks and pipe racks at a coastal terminal, a tanker moored beyond at sunset; workers in hard hats walk the pier.',
     },
   },
   {
