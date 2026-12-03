@@ -1,12 +1,30 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 
+/* Stand-ins while Archivo loads, set to Archivo's ascent (0.878 em), descent (0.21 em) and, for Arial, width, so the
+   text does not jump when the real font arrives. The system font (Segoe UI: 1.08 / 0.25 em) moved it 3-10 px. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 98.7%;
+  ascent-override: 89%; /* 87.8% / size-adjust */
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto"; /* Android has no Arial */
+  src: local("Roboto"), local("Roboto-Regular");
+  ascent-override: 87.8%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-paper: #e6e8eb;
   --color-ink: #000;
   --color-muted: #5b5f66;
   --color-lilac: #c8c0ff;
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Archivo Fallback", "Archivo Fallback Roboto", system-ui, sans-serif;
 }
 
 @layer base {

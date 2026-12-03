@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url'
 import { siteUrl } from '~/data/site'
 
 // Site-wide defaults for search results and link cards; a page's own useSeoMeta overrides title and description.
@@ -20,7 +21,13 @@ useSeoMeta({
   ogImageAlt: 'Khom Puansak, Architect and Lead Web Developer',
   twitterCard: 'summary_large_image',
 })
-useHead({ link: [{ rel: 'canonical', href: () => siteUrl + route.path }] })
+useHead({
+  link: [
+    { rel: 'canonical', href: () => siteUrl + route.path },
+    // Start the font with the HTML instead of after the CSS, so it is often there before the first paint.
+    { rel: 'preload', as: 'font', type: 'font/woff2', href: archivoLatin, crossorigin: '' },
+  ],
+})
 </script>
 
 <template>
