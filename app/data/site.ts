@@ -42,7 +42,7 @@ export const cvCopy = {
     { label: 'Back end', items: 'Symfony, API Platform (REST, JWT), Doctrine ORM, FrankenPHP, Flask' },
     { label: 'Front end', items: 'Vue, Nuxt 2/3/4, Tailwind CSS, PrimeVue, Nuxt UI, shadcn-vue, Pinia, Zod, Chart.js' },
     { label: 'Databases', items: 'MySQL, PostgreSQL' },
-    { label: 'Cloud and DevOps', items: 'Docker, AWS (Amplify, ECS, RDS), DigitalOcean, Nginx, Keycloak, Cloudflare, GitHub Actions' },
+    { label: 'Cloud and DevOps', items: 'Docker, AWS (Amplify, ECS, RDS), DigitalOcean, Vercel, Nginx, Keycloak, Cloudflare, GitHub Actions' },
     { label: 'Architecture', items: 'multi-tenant SaaS, microservices, BFF, state machines, production cutovers' },
     { label: 'Documents and integrations', items: 'PDF generation, Excel import and export, XML and XSD validation, Stripe' },
     { label: 'AI tools', items: 'Claude Code, Codex, Gemini, custom agent skills' },
@@ -404,6 +404,7 @@ export const skills = [
   { name: 'AWS', level: 1 },
   { name: 'Cloudflare', level: 1 },
   { name: 'DigitalOcean', level: 1 },
+  { name: 'Vercel', level: 1 },
 ]
 
 export const skillGroups = [
