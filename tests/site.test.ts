@@ -1,0 +1,118 @@
+// Checks the generated site in .output/public. Run: pnpm test (generates first).
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { extractText, getDocumentProxy } from 'unpdf'
+import { cvCopy, profile, projects, sideProjects, siteUrl } from '../app/data/site.ts'
+import { bare } from '../app/utils/bare.ts'
+
+const OUT = join(import.meta.dirname, '..', '.output', 'public')
+// Private client names and rate markers, one regex per line. Gitignored: the repo is public, the markers are not.
+const MARKERS = join(import.meta.dirname, 'private-markers.txt')
+assert.ok(existsSync(MARKERS), 'no tests/private-markers.txt: privacy checks cannot run (restore it, never commit it)')
+const PRIVATE = new RegExp(readFileSync(MARKERS, 'utf8').split(/\r?\n/).filter(Boolean).join('|'), 'i')
+
+assert.ok(existsSync(OUT), 'no .output/public: run `pnpm generate` first')
+const files = readdirSync(OUT, { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile())
+  .map((f) => join(f.parentPath, f.name))
+const pages = files.filter((f) => f.endsWith('.html'))
+
+// shortcut: regex over attributes, fine for Vue's escaped output; use an HTML parser if pages get hand-written HTML.
+// Absolute links to this site (canonical, og:url, og:image) are checked against the build, so they pass before a deploy.
+const links = (html: string) =>
+  [...html.matchAll(/\s(?:href|src|content)="([^"]*)"/g)].map((m) => m[1]!.replace(siteUrl, '') || '/')
+
+test('every internal link points at a page, file or anchor that exists', () => {
+  const broken: string[] = []
+  for (const page of pages) {
+    const html = readFileSync(page, 'utf8')
+    for (const href of links(html)) {
+      if (href.startsWith('#')) {
+        if (href.length > 1 && !html.includes(` id="${href.slice(1)}"`)) broken.push(`${page}: ${href}`)
+      } else if (href.startsWith('/') && !href.startsWith('//')) {
+        const path = decodeURI(href.split(/[?#]/)[0]!)
+        const target = [join(OUT, path), join(OUT, path, 'index.html')].find((f) => statSync(f, { throwIfNoEntry: false })?.isFile())
+        const id = href.split('#')[1]
+        if (!target) broken.push(`${page}: ${href}`)
+        else if (id && !readFileSync(target, 'utf8').includes(` id="${id}"`)) broken.push(`${page}: ${href} (no such id)`)
+      }
+    }
+  }
+  assert.deepEqual(broken, [])
+})
+
+test('no external link returns 404', async (t) => {
+  const urls = [...new Set(pages.flatMap((p) => links(readFileSync(p, 'utf8'))).filter((h) => /^https?:\/\//.test(h)))]
+  const results = await Promise.all(
+    urls.map(async (url) => {
+      try {
+        const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15_000) })
+        return { url, status: res.status }
+      } catch (e) {
+        return { url, error: String(e) }
+      }
+    }),
+  )
+  const offline = results.filter((r) => 'error' in r)
+  if (offline.length === urls.length) return t.skip('offline: no external link could be reached')
+  // 403/429 mean the site blocks scripts, not that the page is gone.
+  assert.deepEqual(results.filter((r) => r.status === 404 || r.status === 410), [])
+  for (const r of offline) t.diagnostic(`unreachable: ${r.url} (${r.error})`)
+})
+
+// PDFs are compressed: the PDF tests below check their extracted text instead.
+const BINARY = /\.(woff2?|png|jpe?g|ico|pdf)$/
+
+test('built files hold no private client names or rate', () => {
+  const leaks = files.filter((f) => !BINARY.test(f) && PRIVATE.test(readFileSync(f, 'utf8')))
+  assert.deepEqual(leaks, [])
+})
+
+test('files git would push hold no private client names or rate', () => {
+  const root = join(import.meta.dirname, '..')
+  const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' })
+    .split('\n')
+    .filter((f) => f && !BINARY.test(f) && existsSync(join(root, f)))
+  assert.deepEqual(tracked.filter((f) => PRIVATE.test(readFileSync(join(root, f), 'utf8'))), [])
+})
+
+async function readPdf(file: string) {
+  const pdf = await getDocumentProxy(new Uint8Array(readFileSync(join(OUT, file))))
+  const { totalPages, text } = await extractText(pdf, { mergePages: true })
+  // Rejoin words hyphen-broken at a line end ("tailor- made"); display type prints uppercase, so compare upper-cased.
+  const flat = text.replace(/-\s+/g, '-').replace(/\s+/g, ' ')
+  const missing = (must: string[]) => must.filter((s) => !flat.toUpperCase().includes(s.toUpperCase()))
+  return { totalPages, flat, missing }
+}
+
+test('the CV PDF is extractable text, two pages at most, current with the site data', async () => {
+  const { totalPages, flat, missing } = await readPdf('khom-cv.pdf')
+  assert.ok(totalPages <= 2, `CV is ${totalPages} pages`)
+  const must = [
+    ...[profile.name, profile.email, bare(siteUrl), 'Summary', 'Experience', 'Skills', 'Education', cvCopy.job.title, cvCopy.job.years],
+    ...[cvCopy.summary, cvCopy.earlier, ...cvCopy.duties],
+    ...projects.flatMap((p) => [p.name, `${p.role}, ${p.years}`, ...p.cv]),
+    ...cvCopy.skills.map((s) => s.items),
+    ...sideProjects.filter((s) => s.onCv).flatMap((s) => [s.name, s.line]),
+  ]
+  assert.deepEqual(missing(must), [], 'missing from the CV PDF: run `pnpm pdf` to reprint it')
+  assert.doesNotMatch(flat, PRIVATE)
+})
+
+test('the portfolio PDF has one page per sheet, is current with the site data and private-clean', async () => {
+  const { totalPages, flat, missing } = await readPdf('khom-portfolio.pdf')
+  const studies = projects.filter((p) => p.study)
+  // cover, about, one per case study, more work, contact. One more page means a sheet overflowed.
+  assert.equal(totalPages, 4 + studies.length, 'a sheet overflowed onto a second page, or a sheet was added')
+  const must = [
+    ...[profile.email, bare(siteUrl), profile.title, profile.pitch],
+    ...studies.flatMap((p) => [p.name, p.study!.job, ...p.study!.notes.map((n) => n.text)]),
+    ...projects.filter((p) => !p.study).flatMap((p) => [p.name, p.line]),
+    ...sideProjects.flatMap((s) => [s.name, s.line]),
+  ]
+  assert.deepEqual(missing(must), [], 'missing from the portfolio PDF: run `pnpm pdf` to reprint it')
+  assert.doesNotMatch(flat, PRIVATE)
+})

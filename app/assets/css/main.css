@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --color-paper: #e6e8eb;
+  --color-ink: #000;
+  --color-muted: #5b5f66;
+  --color-lilac: #c8c0ff;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-lilac);
+  }
+}
+
+@layer components {
+  /* The condensed poster face: Archivo squeezed to its narrowest width. */
+  .display {
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  /* One line that fills its container: --w is the line's width in em, measured once in the browser. */
+  .fit {
+    display: block;
+    white-space: nowrap;
+    font-size: calc(100cqi / var(--w));
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 999px;
+    font-stretch: 87%;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: var(--color-lilac);
+  }
+  .btn--solid {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn--solid:hover {
+    background: var(--color-lilac);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+*.log
+.vercel
+tests/private-markers.txt
+# Working notes stay local: the repo is public.
+PLAN.md
