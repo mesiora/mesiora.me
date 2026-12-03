@@ -388,6 +388,7 @@ export const sideProjects = [
     years: '2026',
     line: 'Turns rendered video scenes into a finished CapCut project: timeline, captions from the audio, music bed.',
     stack: ['Python', 'ffmpeg', 'Whisper'],
+    link: 'https://rachon.gumroad.com/l/scenedraft',
   },
   {
     name: 'AI content studio',

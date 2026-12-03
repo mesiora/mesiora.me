@@ -52,7 +52,7 @@ useSeoMeta({ robots: 'noindex' }) // the PDF's source page; the site itself is w
 
     <section>
       <h2>Side projects</h2>
-      <p v-for="s in sideProjects.filter((x) => x.onCv)" :key="s.name"><strong>{{ s.name }}</strong> ({{ s.years }}): {{ s.line }}<template v-if="s.link"> Live at <a :href="s.link">{{ bare(s.link) }}</a>.</template></p>
+      <p v-for="s in sideProjects.filter((x) => x.onCv)" :key="s.name"><strong>{{ s.name }}</strong> ({{ s.years }}): {{ s.line }}<template v-if="s.link">{{ s.link.includes('gumroad.com') ? ' On Gumroad: ' : ' Live at ' }}<a :href="s.link">{{ bare(s.link) }}</a>.</template></p>
     </section>
 
     <section>

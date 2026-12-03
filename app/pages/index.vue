@@ -85,7 +85,7 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
         <h3 class="display mt-2 text-[2rem]">{{ s.name }}</h3>
         <p class="mt-3">{{ s.line }}</p>
         <p class="mt-3 text-muted">{{ s.stack.join(', ') }}</p>
-        <a v-if="s.link" class="mt-3 inline-block" :href="s.link">Try it at {{ bare(s.link) }}</a>
+        <a v-if="s.link" class="mt-3 inline-block" :href="s.link">{{ s.link.includes('gumroad.com') ? 'Get it on Gumroad' : `Try it at ${bare(s.link)}` }}</a>
       </li>
     </ul>
   </section>

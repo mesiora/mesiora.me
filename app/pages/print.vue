@@ -122,7 +122,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
           <p class="text-muted">{{ s.years }}</p>
           <p>{{ s.line }}</p>
           <p class="text-muted">{{ s.stack.join(', ') }}</p>
-          <p v-if="s.link" class="text-muted">Live at <a class="proof" :href="s.link">{{ bare(s.link) }}</a></p>
+          <p v-if="s.link" class="text-muted">{{ s.link.includes('gumroad.com') ? 'On Gumroad:' : 'Live at' }} <a class="proof" :href="s.link">{{ bare(s.link) }}</a></p>
         </div>
       </div>
     </section>
