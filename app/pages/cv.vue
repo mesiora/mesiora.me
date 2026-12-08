@@ -17,6 +17,7 @@ useSeoMeta({ robots: 'noindex' }) // the PDF's source page; the site itself is w
       <p>
         <a :href="`mailto:${profile.email}`">{{ profile.email }}</a> |
         <a :href="siteUrl">{{ bare(siteUrl) }}</a> |
+        <a :href="profile.linkedin">{{ bare(profile.linkedin) }}</a> |
         <a :href="profile.github">{{ bare(profile.github) }}</a> |
         <a :href="profile.teamPage">{{ bare(profile.teamPage) }}</a>
       </p>

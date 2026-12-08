@@ -13,6 +13,7 @@ export const profile = {
     'from the first schema to the production cutover.',
   email: 'itsarachon.khom@gmail.com',
   github: 'https://github.com/mesiora',
+  linkedin: 'https://linkedin.com/in/khom-puansak',
   teamPage: 'https://outsourcify.net/team/khom/',
   location: 'Bangkok (UTC+7), overlaps Europe working hours and US mornings',
   education: 'BSc Computer Science, Chiang Rai Rajabhat University',

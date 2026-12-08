@@ -29,6 +29,7 @@ const proof = useState('proof', () => false)
     <div class="mt-6 flex flex-wrap justify-between gap-4 border-t pt-4">
       <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
       <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <a :href="profile.linkedin">LinkedIn</a>
         <a :href="profile.github">GitHub</a>
         <a :href="profile.teamPage">Outsourcify team page</a>
         <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>

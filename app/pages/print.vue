@@ -21,7 +21,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
         <p class="band display">
           <template v-for="s in sectors" :key="s"><span>{{ s }}</span><span class="dot" /></template>
         </p>
-        <div class="mt-4 flex justify-between gap-6 border-t pt-3">
+        <div class="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t pt-3">
           <span>{{ profile.name }}, {{ profile.title }}</span>
           <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
         </div>
@@ -130,9 +130,10 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
     <section class="sheet @container flex flex-col justify-end">
       <p class="text-muted">New role, project or question about one of these systems?</p>
       <a class="display fit" style="--w: 3.47" :href="`mailto:${profile.email}`">Email me</a>
-      <div class="mt-4 flex justify-between gap-6 border-t pt-3">
+      <div class="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t pt-3">
         <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
         <a class="whitespace-nowrap" :href="siteUrl">{{ bare(siteUrl) }}</a>
+        <a class="whitespace-nowrap" :href="profile.linkedin">{{ bare(profile.linkedin) }}</a>
         <a :href="profile.github">{{ bare(profile.github) }}</a>
         <a :href="profile.teamPage">{{ bare(profile.teamPage) }}</a>
         <span>{{ profile.location }}</span>

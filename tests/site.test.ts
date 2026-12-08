@@ -130,7 +130,7 @@ test('the CV PDF is extractable text, two pages at most, current with the site d
   const { totalPages, flat, missing } = await readPdf('khom-cv.pdf')
   assert.ok(totalPages <= 2, `CV is ${totalPages} pages`)
   const must = [
-    ...[profile.name, profile.email, bare(siteUrl), 'Summary', 'Experience', 'Skills', 'Education', cvCopy.job.title, cvCopy.job.years],
+    ...[profile.name, profile.email, bare(siteUrl), bare(profile.linkedin), 'Summary', 'Experience', 'Skills', 'Education', cvCopy.job.title, cvCopy.job.years],
     ...[cvCopy.summary, cvCopy.earlier, ...cvCopy.duties],
     ...projects.flatMap((p) => [p.name, `${p.role}, ${p.years}`, ...p.cv]),
     ...cvCopy.skills.map((s) => s.items),
@@ -146,7 +146,7 @@ test('the portfolio PDF has one page per sheet, is current with the site data an
   // cover, about, one per case study, more work, contact. One more page means a sheet overflowed.
   assert.equal(totalPages, 4 + studies.length, 'a sheet overflowed onto a second page, or a sheet was added')
   const must = [
-    ...[profile.email, bare(siteUrl), profile.title, profile.pitch],
+    ...[profile.email, bare(siteUrl), bare(profile.linkedin), profile.title, profile.pitch],
     ...studies.flatMap((p) => [p.name, p.study!.job, ...p.study!.notes.map((n) => n.text)]),
     ...projects.filter((p) => !p.study).flatMap((p) => [p.name, p.line]),
     ...sideProjects.flatMap((s) => [s.name, s.line]),

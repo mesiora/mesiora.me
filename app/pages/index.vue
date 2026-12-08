@@ -21,6 +21,7 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
       <p class="pitch max-w-[34ch] text-[clamp(1.4rem,2.6vw,2.2rem)] leading-[1.18]">{{ profile.pitch }}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn--solid" :href="`mailto:${profile.email}`">Email me</a>
+        <a class="btn" :href="profile.linkedin">LinkedIn</a>
         <a class="btn" :href="profile.github">GitHub</a>
         <a v-if="cvPdf" class="btn" :href="cvPdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in a new tab)</span></a>
         <a v-if="portfolioPdf" class="btn" :href="portfolioPdf" target="_blank" rel="noopener">Portfolio PDF<span class="sr-only"> (opens in a new tab)</span></a>
