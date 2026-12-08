@@ -8,7 +8,7 @@ export const profile = {
   short: 'Khom',
   title: 'Architect and Lead Web Developer at Outsourcify',
   pitch:
-    'For ten years I have built the web platforms organizations run on: a university registration ' +
+    'For more than ten years I have built the web platforms organizations run on: a university registration ' +
     'system for 10,000+ students and staff, central-bank services, an LNG operations dashboard. Symfony and Nuxt, ' +
     'from the first schema to the production cutover.',
   email: 'itsarachon.khom@gmail.com',
@@ -24,7 +24,7 @@ export const profile = {
 export const contactAds = [
   {
     title: 'Situations wanted',
-    text: 'Architect or lead developer for a remote team. Ten years building web platforms, now in Symfony and Nuxt; led six services for a central bank. Bangkok, UTC+7: overlaps Europe working hours and US mornings.',
+    text: 'Architect or lead developer for a remote team. 10+ years building web platforms, now in Symfony and Nuxt; led six services for a central bank. Bangkok, UTC+7: overlaps Europe working hours and US mornings.',
     subject: 'Remote role',
   },
   {
@@ -54,7 +54,7 @@ export const cvCopy = {
   job: { title: 'Architect and Lead Web Developer', company: 'Outsourcify, Bangkok', years: '2015 – now' },
   duties: [
     'Led and reviewed a small team (1–3 developers); now owns two projects, writes the architecture and estimates for new ones and guides developers across projects.',
-    'Plans, reviews and gates AI coding-agent work: 500+ agent sessions in the last year.',
+    'Plans and reviews AI coding-agent work before it ships.',
   ],
   // Grouped by kind, the way ATS keyword matching and recruiters scan them.
   skills: [
