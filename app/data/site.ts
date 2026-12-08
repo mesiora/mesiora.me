@@ -382,7 +382,6 @@ export const sideProjects = [
     line: 'Used by the staff of a hospital clinic to work out starting warfarin doses from INR.',
     stack: ['Nuxt 3', 'NuxtHub', 'Drizzle', 'Cloudflare'],
     link: 'https://war3cal.org/', // the public calculator; the clinic side stays private
-    // the retro illustration at /plates/<id>.webp, like a case study's; alt text says what it shows
     plate: {
       id: 'war3cal',
       alt: 'A hospital clinic of the past: a desk with a weekly pill box, loose tablets, a hand-cranked calculator and a stack of record cards; a nurse reads a card while four patients wait on a bench by tall windows.',
@@ -395,6 +394,10 @@ export const sideProjects = [
     line: 'Turns rendered video scenes into a finished CapCut project: timeline, captions from the audio, music bed.',
     stack: ['Python', 'ffmpeg', 'Whisper'],
     link: 'https://rachon.gumroad.com/l/scenedraft',
+    plate: {
+      id: 'scenedraft',
+      alt: 'A film editing room of the past: a man, seen from behind, splices film at an editing table under a lamp; strips of film hang from a rack and film cans fill the shelves.',
+    },
   },
   {
     name: 'AI content studio',
@@ -402,12 +405,20 @@ export const sideProjects = [
     years: '2026',
     line: 'One engine for several YouTube and TikTok channels: script, visuals, assembly, review.',
     stack: ['Python', 'Claude Code', 'Google Flow', 'HyperFrames'],
+    plate: {
+      id: 'ai-content-studio',
+      alt: 'A television control room of the past: three operators at a console of monitors and knobs look through a window at a studio where two camera operators film two presenters at a desk.',
+    },
   },
   {
     name: 'Forwwward Solutions',
     years: '2025 – 2026',
     line: 'My own small web agency brand, now paused. Site rebuilt from Nuxt to Astro.',
     stack: ['Nuxt 4', 'Astro', 'Tailwind'],
+    plate: {
+      id: 'forwwward',
+      alt: 'A small design studio after hours: a drafting table under a lamp, geometric posters pinned on a cork wall, a typewriter on the desk and a coat left on the chair.',
+    },
   },
 ]
 

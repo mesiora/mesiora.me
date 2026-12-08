@@ -80,20 +80,18 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
 
   <section id="side-projects" class="px-5 pt-24 sm:px-8">
     <h2 class="display pb-6 text-[clamp(3rem,9vw,8rem)]">Side projects</h2>
-    <ul class="grid border-t sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0">
-      <li v-for="s in sideProjects" :key="s.name" class="side border-b py-6 lg:border-b-0 lg:px-5 lg:first:pl-0">
+    <ul class="grid border-t sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-10">
+      <li v-for="s in sideProjects" :key="s.name" class="side relative border-b py-6 lg:border-b-0">
+        <!-- Every card opens with its plate, so the four pictures line up as one row. -->
+        <PlatePicture v-if="s.plate" :id="s.plate.id" :alt="s.plate.alt" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" lazy class="mb-5" />
         <p class="text-muted">{{ s.years }}</p>
         <h3 class="display mt-2 text-[2rem]">{{ s.name }}</h3>
         <p class="mt-3">{{ s.line }}</p>
         <p class="mt-3 text-muted">{{ s.stack.join(', ') }}</p>
         <a v-if="s.link" class="mt-3 inline-block" :href="s.link">{{ s.link.includes('gumroad.com') ? 'Get it on Gumroad' : `Try it at ${bare(s.link)}` }}</a>
-        <!-- Under the text, so the four headings stay on one line across the row. -->
-        <figure v-if="s.plate" class="mt-5">
-          <PlatePicture :id="s.plate.id" :alt="s.plate.alt" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" lazy />
-          <figcaption class="mt-2 text-muted">Illustration, AI-generated.</figcaption>
-        </figure>
       </li>
     </ul>
+    <p class="mt-3 text-muted">Illustrations AI-generated in the style of 1960s press photos.</p>
   </section>
 
   <section id="timeline" class="grid gap-10 px-5 pt-24 sm:px-8 lg:grid-cols-12">
@@ -167,7 +165,11 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
   transform: rotate(45deg);
 }
 @media (min-width: 1024px) {
-  .side + .side {
+  /* The rule sits in the middle of the gap, so all four columns, and their pictures, get the same width. */
+  .side + .side::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -1.25rem;
     border-left: 1px solid var(--color-ink);
   }
 }
