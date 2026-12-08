@@ -87,6 +87,11 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
         <p class="mt-3">{{ s.line }}</p>
         <p class="mt-3 text-muted">{{ s.stack.join(', ') }}</p>
         <a v-if="s.link" class="mt-3 inline-block" :href="s.link">{{ s.link.includes('gumroad.com') ? 'Get it on Gumroad' : `Try it at ${bare(s.link)}` }}</a>
+        <!-- Under the text, so the four headings stay on one line across the row. -->
+        <figure v-if="s.plate" class="mt-5">
+          <PlatePicture :id="s.plate.id" :alt="s.plate.alt" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" lazy />
+          <figcaption class="mt-2 text-muted">Illustration, AI-generated.</figcaption>
+        </figure>
       </li>
     </ul>
   </section>

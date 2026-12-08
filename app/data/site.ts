@@ -382,6 +382,11 @@ export const sideProjects = [
     line: 'Used by the staff of a hospital clinic to work out starting warfarin doses from INR.',
     stack: ['Nuxt 3', 'NuxtHub', 'Drizzle', 'Cloudflare'],
     link: 'https://war3cal.org/', // the public calculator; the clinic side stays private
+    // the retro illustration at /plates/<id>.webp, like a case study's; alt text says what it shows
+    plate: {
+      id: 'war3cal',
+      alt: 'A hospital clinic of the past: a desk with a weekly pill box, loose tablets, a hand-cranked calculator and a stack of record cards; a nurse reads a card while four patients wait on a bench by tall windows.',
+    },
   },
   {
     name: 'Scenedraft',
