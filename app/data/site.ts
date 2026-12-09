@@ -44,7 +44,7 @@ export const contactAds = [
 export const newsreel = {
   offer: {
     title: 'Bored?',
-    text: 'Watch this page as a 1960s newsreel. 60 seconds, sound on.',
+    text: 'Watch this page as a 1960s newsreel. One minute, sound on.',
     play: 'Play the newsreel',
     no: 'No thanks',
   },

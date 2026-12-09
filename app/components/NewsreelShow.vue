@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import * as site from '~/data/site'
-import { reel } from '~/newsreel/reel'
+import { MARCH, reel } from '~/newsreel/reel'
 
 // The film itself, loaded only when someone plays it. Newsreel.client.vue owns the stage around it (Sound, Skip) and
 // the volume everything here plays through.
@@ -59,7 +59,8 @@ function fit() {
 }
 watch(i, fit, { flush: 'post' })
 
-// Sound. The projector is made here from noise, 24 claw clicks a second; the march is a file, in from the masthead.
+// Sound. The projector is made here from noise, 24 claw clicks a second; the march is a file, in from the masthead,
+// and the reel is cut to its beats (newsreel/reel.ts).
 function sound(out: GainNode) {
   const ctx = out.context
   const start = ctx.currentTime
@@ -80,17 +81,17 @@ function sound(out: GainNode) {
   pop.start(start + two)
   pop.stop(start + two + 1 / 24)
 
-  fetch('/newsreel/march.mp3')
+  fetch(MARCH)
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`march: ${r.status}`))))
     .then((b) => ctx.decodeAudioData(b))
     .then((march) => {
       const t = now()
-      const end = ctx.currentTime + length - t
-      const fade = new GainNode(ctx) // down under THE END
-      fade.gain.setValueAtTime(1, end - 2.5)
-      fade.gain.linearRampToValueAtTime(0, end)
+      const lamp = ctx.currentTime + shots.at(-1)!.at - t
+      const stop = new GainNode(ctx) // at the bare lamp the film has run out, and the band with it
+      stop.gain.setValueAtTime(1, lamp)
+      stop.gain.linearRampToValueAtTime(0, lamp + 0.15)
       const src = new AudioBufferSourceNode(ctx, { buffer: march })
-      src.connect(fade).connect(out)
+      src.connect(stop).connect(out)
       src.start(ctx.currentTime + Math.max(0, music - t), Math.max(0, t - music)) // late to load: join where the film is
     })
     .catch(() => {}) // no march (offline, skipped already, cannot decode): the film runs on the projector alone
