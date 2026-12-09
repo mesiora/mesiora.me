@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { cvPdf, portfolioPdf, profile } from '~/data/site'
+import { cvPdf, newsreel, portfolioPdf, profile } from '~/data/site'
 
 const proof = useState('proof', () => false)
+const film = useState('newsreel', () => 0) // each click plays the newsreel (components/Newsreel.client.vue)
 </script>
 
 <template>
@@ -35,8 +36,10 @@ const proof = useState('proof', () => false)
         <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
         <a v-if="portfolioPdf" :href="portfolioPdf" target="_blank" rel="noopener">Portfolio (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
         <button type="button" class="underline underline-offset-[0.2em]" :aria-pressed="proof" title="Press proof (G)" @click="proof = !proof">Proof</button>
+        <ClientOnly><button type="button" class="underline underline-offset-[0.2em]" @click="film++">{{ newsreel.footer }}</button></ClientOnly>
       </div>
     </div>
   </footer>
   <PressProof />
+  <Newsreel />
 </template>

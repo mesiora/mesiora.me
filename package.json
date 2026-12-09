@@ -10,7 +10,7 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "test": "nuxt generate && node --test tests/site.test.ts",
+    "test": "nuxt generate && node --test tests/site.test.ts tests/newsreel.test.ts",
     "pdf": "nuxt generate && node scripts/print-pdf.ts",
     "live": "node scripts/live-check.ts"
   },

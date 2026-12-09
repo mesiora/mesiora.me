@@ -39,6 +39,34 @@ export const contactAds = [
   },
 ]
 
+// The 1960s newsreel (components/Newsreel.client.vue): the card that offers it, the words on the film's own cards and
+// the buttons around it. The stories in the film come from the projects below (newsreel/reel.ts).
+export const newsreel = {
+  offer: {
+    title: 'Bored?',
+    text: 'Watch this page as a 1960s newsreel. 60 seconds, sound on.',
+    play: 'Play the newsreel',
+    no: 'No thanks',
+  },
+  film: {
+    edition: 'Bangkok edition',
+    masthead: 'Newsreel',
+    work: 'Selected work',
+    side: 'Side projects',
+    other: 'In other news',
+    reply: 'Reply to',
+    end: 'The End',
+  },
+  stage: 'Newsreel: this page as a one-minute film',
+  described: 'A one-minute film with march music: the work on this page as 1960s newsreel title cards and press photos. Skip it to read the page.',
+  skip: 'Skip',
+  soundOff: 'Sound off',
+  soundOn: 'Sound on',
+  replay: 'Replay',
+  back: 'Back to normal',
+  footer: 'Newsreel',
+}
+
 // Built by `pnpm pdf` from pages/cv.vue. Set to null to hide every CV link.
 export const cvPdf: string | null = '/khom-cv.pdf'
 // Built by `pnpm pdf` from pages/print.vue. Set to null to hide every portfolio PDF link.

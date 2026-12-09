@@ -91,6 +91,18 @@
   }
 }
 
+/* Newsreel look: what stays on the page after the film (components/Newsreel.client.vue). Film is black and white,
+   so the one colour goes grey (the pictures are black and white already); the film gate, dark corners and grain are
+   that component's overlay. */
+@media screen {
+  html.newsreel {
+    --color-lilac: #c6c6c1;
+  }
+  html.newsreel body {
+    padding-bottom: 4.5rem; /* room for the bar in the corner, so it never sits on the footer's last line */
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
