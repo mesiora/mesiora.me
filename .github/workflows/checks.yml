@@ -1,0 +1,26 @@
+# The public checks, on every push to main and every pull request: types, a full build, links, the sitemap, both
+# PDFs against the data, and the newsreel in a real browser. The privacy gate needs a file that is not in this repo
+# (tests/private-markers.txt), so it runs on the owner's machine before each push: `pnpm test`.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # the pnpm version comes from packageManager in package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:public # type check, build, then every check that needs no private file

@@ -1,5 +1,6 @@
 // The newsreel: its running order without a browser, and what the built site loads for it. Run: pnpm test.
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -33,13 +34,15 @@ test('once the march is in, every cut falls on one of its measured beats', () =>
 
 test('the march is a small bare mp3: no tags that could carry a name', () => {
   const mp3 = readFileSync(join(ROOT, 'public', MARCH))
+  // The beat list in reel.ts was measured from exactly this file. Another cut or another recording: measure it again.
+  assert.equal(createHash('sha256').update(mp3).digest('hex'), 'bd079bd95158c5d0d9b9389a56543ddf3877f4ba9903cbdb2aabe6bcfa036776', 'the march changed: its beats need measuring again')
   assert.ok(mp3.length < 700_000, `${mp3.length} bytes`)
   assert.equal(mp3[0], 0xff, 'starts with an ID3 tag, not with sound')
   assert.notEqual(mp3.subarray(-128, -125).toString('latin1'), 'TAG', 'ends with an ID3v1 tag')
 })
 
 test('every picture in the film exists in the sizes the film asks for', () => {
-  const wanted = shots.flatMap((s) => (s.plate ? ['-768.avif', '-1152.avif', '-1152.webp'].map((x) => `plates/${s.plate}${x}`) : []))
+  const wanted = shots.flatMap((s) => (s.plate ? ['-768.avif', '-1152.avif', '-768.webp', '-1152.webp'].map((x) => `plates/${s.plate}${x}`) : []))
   assert.ok(wanted.length > 0)
   assert.deepEqual(wanted.filter((f) => !existsSync(join(ROOT, 'public', f))), [])
 })
