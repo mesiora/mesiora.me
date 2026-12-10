@@ -18,8 +18,8 @@ useSeoMeta({ title, ogTitle: title, description: p.line, ogDescription: p.line }
     <section class="px-5 pt-8 pb-10 sm:px-8 sm:pt-12">
       <p class="text-muted"><NuxtLink to="/#work">Selected work</NuxtLink> / {{ p.years }}</p>
       <!-- Words never break at their own hyphen: "Central-" alone on a line reads badly. -->
-      <h1 class="display mt-4 max-w-[16ch] text-[clamp(2.4rem,10vw,9rem)] [text-wrap:balance]">
-        <template v-for="w in p.name.split(' ')" :key="w"><span class="whitespace-nowrap">{{ w }}</span>{{ ' ' }}</template>
+      <h1 class="display mt-4 max-w-[16ch] text-[clamp(2.1rem,10vw,9rem)] [text-wrap:balance]">
+        <template v-for="(w, n) in p.name.split(' ')" :key="n"><span class="whitespace-nowrap">{{ w }}</span>{{ ' ' }}</template>
       </h1>
     </section>
 
@@ -49,7 +49,7 @@ useSeoMeta({ title, ogTitle: title, description: p.line, ogDescription: p.line }
       <PlatePicture
         :id="p.id"
         :alt="study.plate"
-        sizes="(min-width: 1024px) 62vw, 100vw"
+        sizes="(min-width: 1024px) 62vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
         class="lg:col-span-8 lg:col-start-5 lg:row-start-1"
       />
       <figcaption class="text-muted lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:self-end">
@@ -62,7 +62,7 @@ useSeoMeta({ title, ogTitle: title, description: p.line, ogDescription: p.line }
       <div class="lg:col-span-8">
         <p class="max-w-[34ch] text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.2]">{{ study.job }}</p>
         <a v-if="p.link" class="btn mt-8" :href="p.link">
-          {{ p.link.includes('github.com') ? 'Public repo on GitHub' : 'Client case study on outsourcify.net' }}
+          {{ p.link.includes('github.com') ? 'Public repo on GitHub' : `Project page on ${host(p.link)}` }}
         </a>
       </div>
     </section>

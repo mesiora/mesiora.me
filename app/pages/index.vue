@@ -1,5 +1,27 @@
 <script setup lang="ts">
-import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProjects, skillGroups, stats, timeline } from '~/data/site'
+import { cvCopy, cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProjects, siteUrl, skillGroups, stats, timeline } from '~/data/site'
+
+// Who this page is about, for search engines: the same facts as the page, in their vocabulary.
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        mainEntity: {
+          '@type': 'Person',
+          name: heroLines[0]!.text,
+          alternateName: profile.name,
+          jobTitle: cvCopy.job.title,
+          url: siteUrl,
+          sameAs: [profile.linkedin, profile.github, profile.teamPage],
+          knowsLanguage: profile.languages.split(', '),
+        },
+      }),
+    },
+  ],
+})
 
 // Each hero line renders with a trailing space so the words stay apart in extracted text (crawlers, PDF checks).
 </script>
@@ -30,7 +52,7 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
   </section>
 
   <div class="band overflow-hidden border-y bg-lilac py-3">
-    <ul aria-label="Kinds of systems I have built" class="band-track display flex w-max text-[clamp(1.75rem,4vw,3.25rem)]">
+    <ul aria-label="Kinds of systems I have worked on" class="band-track display flex w-max text-[clamp(1.75rem,4vw,3.25rem)]">
       <template v-for="copy in 2" :key="copy">
         <li v-for="s in sectors" :key="`${copy}${s}`" class="flex items-center" :aria-hidden="copy === 2 || undefined">
           <span class="px-6">{{ s }}</span><span class="dot" />
@@ -46,8 +68,8 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
     </div>
     <details v-for="p in projects" :id="p.id" :key="p.id" class="project border-t last:border-b">
       <summary class="grid cursor-pointer grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5 sm:grid-cols-12 sm:items-baseline">
-        <span class="text-muted sm:col-span-2">{{ p.years }}</span>
-        <span class="display col-span-2 text-[clamp(1.9rem,3.6vw,3.25rem)] sm:col-span-6">{{ p.name }}</span>
+        <span class="text-muted sm:col-span-2">{{ p.years + ' ' }}</span>
+        <span class="display col-span-2 text-[clamp(1.9rem,3.6vw,3.25rem)] sm:col-span-6">{{ p.name + ' ' }}</span>
         <span class="col-span-2 sm:col-span-3">{{ p.role }}</span>
         <!-- On phones the + sits beside the years, so every row still reads as something that opens. -->
         <span class="plus col-start-2 row-start-1 justify-self-end text-3xl leading-none sm:col-span-1 sm:col-start-auto sm:row-start-auto" aria-hidden="true">+</span>
@@ -71,7 +93,7 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
           </div>
           <div v-if="p.link">
             <dt class="sr-only">Link</dt>
-            <dd><a :href="p.link">{{ p.link.includes('github.com') ? 'Public repo on GitHub' : 'Case study on outsourcify.net' }}</a></dd>
+            <dd><a :href="p.link">{{ p.link.includes('github.com') ? 'Public repo on GitHub' : `Project page on ${host(p.link)}` }}</a></dd>
           </div>
         </dl>
       </div>
@@ -106,14 +128,14 @@ import { cvPdf, heroLines, portfolioPdf, profile, projects, sectors, sideProject
       <div class="mt-10 space-y-5">
         <div v-for="g in skillGroups" :key="g.label">
           <h3 class="text-muted">{{ g.label }}</h3>
-          <p>{{ g.items.join(', ') }}</p>
+          <p>{{ g.items.join('; ') }}</p>
         </div>
-        <p class="text-muted">{{ profile.education }}. Speaks {{ profile.languages }}.</p>
+        <p class="text-muted">{{ profile.education }}. Speaks {{ profile.languages.replace(', ', ' and ') }}.</p>
       </div>
     </div>
     <ol class="border-t lg:col-span-7">
       <li v-for="t in timeline" :key="t.year" class="grid grid-cols-[5.5rem_1fr] items-baseline gap-4 border-b py-3">
-        <span class="display text-[2rem]">{{ t.year }}</span>
+        <span class="display text-[2rem]">{{ t.year + ' ' }}</span>
         <span>{{ t.text }}</span>
       </li>
     </ol>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// A retro press-photo plate from public/plates/<id>{,-1152,-768}.{avif,webp}.
+// A retro press-photo plate from public/plates/<id>{,-1152,-768}.{avif,webp}. One that is not lazy is the page's main
+// picture and its largest paint, so the browser is told to fetch it ahead of the scripts.
 defineProps<{ id: string; alt: string; sizes: string; lazy?: boolean }>()
 </script>
 
@@ -19,6 +20,7 @@ defineProps<{ id: string; alt: string; sizes: string; lazy?: boolean }>()
       height="1024"
       :alt="alt"
       :loading="lazy ? 'lazy' : undefined"
+      :fetchpriority="lazy ? undefined : 'high'"
       class="plate h-auto w-full"
     />
   </picture>

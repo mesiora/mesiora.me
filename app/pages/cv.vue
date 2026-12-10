@@ -13,12 +13,15 @@ useSeoMeta({ robots: 'noindex' }) // the PDF's source page; the site itself is w
     <header>
       <h1 class="display">{{ profile.name }}</h1>
       <p class="role">{{ cvCopy.job.title }}</p>
-      <p>Bangkok, Thailand (UTC+7), overlaps Europe working hours and US mornings</p>
-      <p>
-        <a :href="`mailto:${profile.email}`">{{ profile.email }}</a> |
-        <a :href="siteUrl">{{ bare(siteUrl) }}</a> |
-        <a :href="profile.linkedin">{{ bare(profile.linkedin) }}</a> |
-        <a :href="profile.github">{{ bare(profile.github) }}</a> |
+      <!-- The site's own line, with the country named for readers abroad. -->
+      <p>{{ profile.location.replace('Bangkok', 'Bangkok, Thailand') }}</p>
+      <!-- Spaced, not piped: when the row wraps, no separator is left hanging at the end of a line. A real space
+           follows each link, so a parser that reads the PDF's text in order never glues the email to the next one. -->
+      <p class="links">
+        <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>{{ ' ' }}
+        <a :href="siteUrl">{{ bare(siteUrl) }}</a>{{ ' ' }}
+        <a :href="profile.linkedin">{{ bare(profile.linkedin) }}</a>{{ ' ' }}
+        <a :href="profile.github">{{ bare(profile.github) }}</a>{{ ' ' }}
         <a :href="profile.teamPage">{{ bare(profile.teamPage) }}</a>
       </p>
     </header>
@@ -53,7 +56,7 @@ useSeoMeta({ robots: 'noindex' }) // the PDF's source page; the site itself is w
 
     <section>
       <h2>Side projects</h2>
-      <p v-for="s in sideProjects.filter((x) => x.onCv)" :key="s.name"><strong>{{ s.name }}</strong> ({{ s.years }}): {{ s.line }}<template v-if="s.link">{{ s.link.includes('gumroad.com') ? ' On Gumroad: ' : ' Live at ' }}<a :href="s.link">{{ bare(s.link) }}</a>.</template></p>
+      <p v-for="s in sideProjects.filter((x) => x.onCv)" :key="s.name"><strong>{{ s.name }}</strong> ({{ s.years }}). {{ s.line }}<template v-if="s.link">{{ s.link.includes('gumroad.com') ? ' On Gumroad: ' : ' Live at ' }}<a :href="s.link">{{ bare(s.link) }}</a>.</template></p>
     </section>
 
     <section>
@@ -81,6 +84,13 @@ useSeoMeta({ robots: 'noindex' }) // the PDF's source page; the site itself is w
 }
 h1 {
   font-size: 30pt;
+  /* The condensed face sets its words close. A little more room, or a parser that reads the PDF's text in order
+     takes the name for one word. */
+  word-spacing: 0.12em;
+}
+.links a {
+  margin-right: 1.1em;
+  white-space: nowrap;
 }
 .role {
   margin-top: 0.3rem;

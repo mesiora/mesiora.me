@@ -10,10 +10,14 @@ const film = useState('newsreel', () => 0) // each click plays the newsreel (com
 
   <header class="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-3 sm:px-8">
     <NuxtLink to="/" class="font-semibold no-underline">{{ profile.name }}</NuxtLink>
+    <!-- On a phone the button sits beside the name, where it fits from 375px up: the first screen needs a way to
+         reach Khom. Wider screens have it at the end of the nav. -->
+    <a class="btn btn--solid hidden px-3 min-[375px]:max-sm:inline-flex" :href="`mailto:${profile.email}`">Email me</a>
+    <!-- The router calls a link to /#work "current" on the home page; only the name link really is. -->
     <nav aria-label="Sections" class="flex flex-wrap items-center gap-x-6 gap-y-2 [&>a]:no-underline">
-      <NuxtLink to="/#work">Work</NuxtLink>
-      <NuxtLink to="/#side-projects">Side projects</NuxtLink>
-      <NuxtLink to="/#timeline">Timeline</NuxtLink>
+      <NuxtLink to="/#work" aria-current-value="false">Work</NuxtLink>
+      <NuxtLink to="/#side-projects" aria-current-value="false">Side projects</NuxtLink>
+      <NuxtLink to="/#timeline" aria-current-value="false">Timeline</NuxtLink>
       <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="btn btn--solid hidden sm:inline-flex" :href="`mailto:${profile.email}`">Email me</a>
     </nav>
@@ -36,7 +40,7 @@ const film = useState('newsreel', () => 0) // each click plays the newsreel (com
         <a v-if="cvPdf" :href="cvPdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
         <a v-if="portfolioPdf" :href="portfolioPdf" target="_blank" rel="noopener">Portfolio (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
         <button type="button" class="underline underline-offset-[0.2em]" :aria-pressed="proof" title="Press proof (G)" @click="proof = !proof">Proof</button>
-        <ClientOnly><button type="button" class="underline underline-offset-[0.2em]" @click="film++">{{ newsreel.footer }}</button></ClientOnly>
+        <ClientOnly><button type="button" data-newsreel class="underline underline-offset-[0.2em]" @click="film++">{{ newsreel.footer }}</button></ClientOnly>
       </div>
     </div>
   </footer>

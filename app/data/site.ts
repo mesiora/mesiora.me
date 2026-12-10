@@ -15,7 +15,7 @@ export const profile = {
   github: 'https://github.com/mesiora',
   linkedin: 'https://linkedin.com/in/khom-puansak',
   teamPage: 'https://outsourcify.net/team/khom/',
-  location: 'Bangkok (UTC+7), overlaps Europe working hours and US mornings',
+  location: 'Bangkok (UTC+7), overlaps European working hours and US mornings',
   education: 'BSc Computer Science, Chiang Rai Rajabhat University',
   languages: 'Thai, English',
 }
@@ -24,7 +24,7 @@ export const profile = {
 export const contactAds = [
   {
     title: 'Situations wanted',
-    text: 'Architect or lead developer for a remote team. 10+ years building web platforms, now in Symfony and Nuxt; led six services for a central bank. Bangkok, UTC+7: overlaps Europe working hours and US mornings.',
+    text: 'Architect or lead developer for a remote team. 10+ years building web platforms, now in Symfony and Nuxt; technical lead across six services for a central bank, 2023 – 2025. Bangkok, UTC+7: overlaps European working hours and US mornings.',
     subject: 'Remote role',
   },
   {
@@ -44,7 +44,7 @@ export const contactAds = [
 export const newsreel = {
   offer: {
     title: 'Bored?',
-    text: 'Watch this page as a 1960s newsreel. One minute, sound on.',
+    text: 'Watch this site as a 1960s newsreel. One minute, sound on.',
     play: 'Play the newsreel',
     no: 'No thanks',
   },
@@ -57,11 +57,11 @@ export const newsreel = {
     reply: 'Reply to',
     end: 'The End',
   },
-  stage: 'Newsreel: this page as a one-minute film',
-  described: 'A one-minute film with march music: the work on this page as 1960s newsreel title cards and press photos. Skip it to read the page.',
+  stage: 'Newsreel: this site as a one-minute film',
+  described: 'A one-minute film with march music: the work on this site as 1960s newsreel title cards and press photos. Skip it to read the page.',
   skip: 'Skip',
-  soundOff: 'Sound off',
-  soundOn: 'Sound on',
+  soundOff: 'Mute',
+  soundOn: 'Unmute',
   replay: 'Replay',
   back: 'Back to normal',
   footer: 'Newsreel',
@@ -77,26 +77,27 @@ export const cvCopy = {
   summary:
     'Architect and lead full-stack developer with 10+ years at Outsourcify, a software agency in Bangkok. Designs ' +
     'and builds the core of web platforms end to end: Symfony and API Platform back ends, Nuxt and Vue front ends, ' +
-    'auth, document and signing workflows, and the starters other teams build on. Takes them ' +
-    'to production with Docker and Nginx. Works daily with AI coding agents (Claude Code, Codex, Gemini) and reviews what they ship.',
+    'authentication, document and signing workflows, and the starters other teams build on. Takes platforms ' +
+    'to production with Docker and Nginx. Works daily with AI coding agents (Claude Code, Codex, Gemini) and reviews their work before it ships.',
   job: { title: 'Architect and Lead Web Developer', company: 'Outsourcify, Bangkok', years: '2015 – now' },
   duties: [
-    'Led and reviewed a small team (1–3 developers); now owns two projects, writes the architecture and estimates for new ones and guides developers across projects.',
+    'Led a small team (1–3 developers) and reviewed its work. Now owns two projects, writes the architecture and estimates for new ones, and guides developers across projects.',
     'Plans and reviews AI coding-agent work before it ships.',
   ],
   // Grouped by kind, the way ATS keyword matching and recruiters scan them.
   skills: [
-    { label: 'Languages', items: 'PHP, TypeScript, JavaScript, Python, SQL, HTML, CSS' },
+    { label: 'Programming languages', items: 'PHP, TypeScript, JavaScript, Python, SQL, HTML, CSS' },
     { label: 'Back end', items: 'Symfony, API Platform (REST, JWT), Doctrine ORM, FrankenPHP, Flask' },
-    { label: 'Front end', items: 'Vue, Nuxt 2/3/4, Tailwind CSS, PrimeVue, Nuxt UI, shadcn-vue, Pinia, Zod, Chart.js' },
+    { label: 'Front end', items: 'Vue.js (Vue 3), Nuxt.js (Nuxt 2/3/4), Tailwind CSS, PrimeVue, Nuxt UI, shadcn-vue, Pinia, Zod, Chart.js' },
     { label: 'Databases', items: 'MySQL, PostgreSQL' },
-    { label: 'Cloud and DevOps', items: 'Docker, AWS (Amplify, ECS, RDS), DigitalOcean, Vercel, Nginx, Keycloak, Cloudflare, GitHub Actions' },
-    { label: 'Architecture', items: 'multi-tenant SaaS, microservices, BFF, state machines, production cutovers' },
+    { label: 'Authentication', items: 'JWT, single sign-on (SSO), role-based access, Keycloak' },
+    { label: 'Cloud and DevOps', items: 'Docker, AWS (Amplify, ECS Fargate, RDS, S3), DigitalOcean, Vercel, Cloudflare, Nginx, Portainer, GitHub Actions' },
+    { label: 'Architecture', items: 'multi-tenant SaaS, microservices, backend-for-frontend (BFF), state machines, production cutovers' },
     { label: 'Documents and integrations', items: 'PDF generation, Excel import and export, XML and XSD validation, Stripe' },
     { label: 'AI tools', items: 'Claude Code, Codex, Gemini, custom agent skills' },
   ],
   earlier:
-    '2015–2020: a B2B marketplace for French suppliers (Symfony), a tourism website and app for Chiang Rai Province, ' +
+    '2015 – 2021: a B2B marketplace for French suppliers (Symfony), a tourism website and app for Chiang Rai Province, ' +
     'an e-book and video library, NGO and company WordPress sites, luxury-brand front ends.',
   writing: {
     title: 'The 8 Archetypes of Software Engineers Every Team Needs',
@@ -170,14 +171,14 @@ export const projects: Project[] = [
     numbers: ['1,000+ daily users (10,000+ during registration)', '4,208 commits', '80–97% of each repo’s commits'],
     cv: [
       'Built and runs the platform students and staff use to register, see grades and run the semester: 1,000+ users a day, 10,000+ during registration.',
-      'Maintains the portal login and the registration front and back ends; 7+ other university apps are reached through the same login. Has reviewed other developers’ code on it since 2026. 80–97% of each repo’s commits.',
+      'Maintains the portal login and the registration front and back ends, with 80–97% of the commits in each repo; 7+ other university apps are reached through the same login. Has reviewed other developers’ code on it since 2026.',
     ],
     study: {
       job:
         'Mae Fah Luang University runs its semester on this platform: students register for courses, see their schedules and grades and message staff, and staff run the admin and the content. I have been its primary developer since 2020, with 80–97% of the commits in each repo.',
       notes: [
         { title: 'One login in front of everything', text: 'Students and staff sign in once at the portal, then reach registration, STAT and 7+ other university apps. Every change to the login has to keep working for all of them.' },
-        { title: 'Changing it without breaking it', text: 'In 2026 I designed how the university’s OAuth sign-in can be added while the apps already behind the portal keep their JWT login. It ships once the university is ready.' },
+        { title: 'Changing it without breaking it', text: 'In 2026 I designed how the university’s OAuth sign-in can be added while the apps already behind the portal keep their JWT login. The design now waits on a proof of concept and on the university.' },
         { title: 'Six years on one platform', text: 'I have run it through every registration period since 2020, and in 2026 I also review other developers’ code on it.' },
       ],
       systemNote: 'My team maintains the portal login, registration and STAT. The other apps only share the login.',
@@ -214,7 +215,7 @@ export const projects: Project[] = [
       job:
         'In California, building-energy certificates are checked against the state’s XML schemas. Since January 2026 I have been the main implementer of this registry’s API and front end, working through regulator feedback rounds against fixed release dates.',
       notes: [
-        { title: 'The token never reaches the browser', text: 'The Nuxt 4 front end calls the Symfony API through a backend-for-frontend layer, so sessions stay on the server. Front end and BFF share the same Zod schemas.' },
+        { title: 'The token never reaches the browser', text: 'The Nuxt 4 front end calls the Symfony API through a backend-for-frontend layer, so the session and the API token stay on the server. Front end and BFF share the same Zod schemas.' },
         { title: 'Schemas before signatures', text: 'Certificate forms inherit fields and run compliance calculations, then produce XML checked against the state’s XSD before signing, including signing delegated to raters and installers.' },
         { title: 'First AWS deployment', text: 'AWS was new to me in June 2026. I deployed the Nuxt SSR front end on Amplify and the API on ECS Fargate with RDS, fixing the database connection and JWT config on the way. Now in acceptance testing.' },
         { title: 'Form audits as an agent skill', text: 'Each form has to agree across the field mapping, the XSD, the XML template and the Vue inputs. I turned that audit into a reusable AI-agent skill that checks one form at a time.' },
@@ -241,26 +242,26 @@ export const projects: Project[] = [
       'Two-ledger accounting and Stripe subscriptions',
     ],
     stack: ['Symfony', 'API Platform', 'Nuxt 3 → 4', 'MySQL', 'Stripe'],
-    numbers: ['2,619 commits, the largest share', '4 back-office languages'],
+    numbers: ['2,619 commits (the largest share)', 'Back office in 4 languages'],
     cv: [
       'Built a multi-tenant SaaS for tailor-made travel agencies: back office, business API and white-label itinerary app, with roles, feature flags, plans and branding per agency.',
       'Built the day-by-day itinerary builder priced from a live catalog, two-ledger accounting and Stripe subscriptions; back office in English, French, Korean and Thai. Largest contributor: 2,619 commits.',
     ],
     study: {
       job:
-        'Plani is a SaaS platform for tailor-made travel agencies: answer inquiries, build day-by-day trips, price them from a live catalog and sell them. It was built multi-tenant from the start; one agency client used it from 2022 to 2024. From 2022 to 2024 I was the main developer of its API and front end, and its largest contributor (2,619 commits).',
+        'Plani is a SaaS platform for tailor-made travel agencies: answer inquiries, build day-by-day trips, price them from a live catalog and sell them. It was built multi-tenant, and one agency client used it. From 2022 to 2024 I was the main developer of its API and front end, and its largest contributor (2,619 commits).',
       notes: [
-        { title: 'Built for many agencies', text: 'Each agency gets its own roles, feature flags, plan and branding on shared infrastructure, and its travellers get a white-label itinerary app.' },
+        { title: 'Built for many agencies', text: 'Each agency gets its own roles, feature flags, plan and branding on shared infrastructure, and its travelers get a white-label itinerary app.' },
         { title: 'State machines for every trip', text: 'Inquiries, plans, itineraries, bookings and payments each move through explicit states, so a proposal becomes a booked trip and then a travel diary.' },
         { title: 'Money and languages', text: 'Accounting runs on two ledgers and agency plans are billed through Stripe. The back office is in English, French, Korean and Thai.' },
       ],
       system: [
-        { label: 'People', parts: ['Agency staff', 'Travellers', 'Suppliers'] },
+        { label: 'People', parts: ['Agency staff', 'Travelers', 'Suppliers'] },
         { label: 'Apps', parts: ['Back office (Nuxt 3 → 4)', 'White-label itinerary app', 'Supplier confirmation links'] },
         { label: 'API', parts: ['Business API (Symfony, API Platform, JWT)'] },
         { label: 'Services', parts: ['MySQL', 'Stripe', 'Inquiry-email scanning (IMAP)', 'PDF documents'] },
       ],
-      plate: 'A travel agency office of the past: travellers with suitcases wait at a long counter under a large wall map.',
+      plate: 'A travel agency office of the past: travelers with suitcases wait at a long counter under a large wall map.',
     },
     link: 'https://outsourcify.net/portfolio/plani-travel-dmc-management-saas',
   },
@@ -268,7 +269,7 @@ export const projects: Project[] = [
     id: 'central-bank',
     name: 'Central-bank export and capital-flow systems',
     years: '2023 – 2025',
-    role: 'Technical lead across 6 services',
+    role: 'Technical lead across six services',
     line: 'Export monitoring and capital-flow management for a national central bank.',
     built: [
       'Microservice API with gateways for commercial banks, businesses and the central bank',
@@ -278,16 +279,16 @@ export const projects: Project[] = [
     stack: ['Symfony microservices', 'API Platform', 'Nuxt 3', 'PrimeVue'],
     numbers: ['1,374 commits', '15 commercial banks connected'],
     cv: [
-      'Technical lead across six services for a national central bank (four Symfony microservices, two Nuxt front ends): export monitoring and capital-flow management, with gateways for 15 commercial banks. In production in nine-plus phases.',
+      'Technical lead across six services for a national central bank (four Symfony microservices, two Nuxt front ends): export monitoring and capital-flow management, with gateways for 15 commercial banks. In production in 9+ phases.',
       'Exporter onboarding, customs-declaration tracking, policy dashboards, and teller audits with Excel batch upload and anomaly flags.',
     ],
     study: {
       job:
         'A national central bank needs to see whether export earnings come home, and to manage capital flows. From 2023 to 2025 I was the technical lead across the six services behind its systems, from the core API to the gateways the banks connect through.',
       notes: [
-        { title: 'A gateway for each side', text: 'Commercial banks, businesses and the central bank each reach the core API through their own gateway. 15 commercial banks are connected.' },
+        { title: 'A gateway for each side', text: 'Commercial banks, businesses and the central bank each reach the core API through their own gateway. Fifteen commercial banks are connected.' },
         { title: 'From onboarding to audit', text: 'Exporters onboard with registry checks, customs declarations are tracked, and bank tellers audit in Excel batches.' },
-        { title: 'Live in phases', text: 'The systems went into production in nine-plus phases, with policy dashboards for the central bank.' },
+        { title: 'Live in phases', text: 'The systems went into production in 9+ phases, with policy dashboards for the central bank.' },
       ],
       system: [
         { label: 'People', parts: ['Exporters', 'Bank tellers', 'Central-bank staff'] },
@@ -309,23 +310,23 @@ export const projects: Project[] = [
       'Auth, data tables and forms across the whole admin panel',
       'Moved the project from plain Vue to Nuxt 4 after the kickoff meeting',
     ],
-    stack: ['Nuxt 4', 'TypeScript', 'shadcn-vue', 'Tailwind 4', 'Pinia', 'Zod'],
-    numbers: ['753 commits in five months'],
+    stack: ['Nuxt 4', 'TypeScript', 'shadcn-vue', 'Tailwind CSS 4', 'Pinia', 'Zod'],
+    numbers: ['753 commits in four months'],
     cv: [
-      'Admin and executive dashboards for an LNG terminal operator, built in five months (753 commits).',
+      'Admin and executive dashboards for an LNG terminal operator, built in four months (753 commits).',
       'Moved the project from plain Vue to Nuxt 4 after the kickoff meeting.',
     ],
     study: {
       job:
-        'PTT LNG operates an LNG terminal, and its executives needed an admin panel built around charts and statistics. In 2025 I built all the application code of that front end in five months.',
+        'PTT LNG operates an LNG terminal, and its executives needed an admin panel built around charts and statistics. In 2025 I built all the application code of that front end in four months.',
       notes: [
-        { title: 'Nuxt 4 from the kickoff', text: 'The project started on a plain Vue setup. After the kickoff meeting I replaced it with Nuxt 4 and built every screen on that.' },
+        { title: 'From plain Vue to Nuxt 4', text: 'The project started on a plain Vue setup. After the kickoff meeting I replaced it with Nuxt 4 and built every screen on that.' },
         { title: 'Dashboards for executives', text: 'Most of the work is charts and statistics dashboards (Chart.js), with TanStack data tables and forms validated by VeeValidate and Zod.' },
         { title: 'Sessions and headers', text: 'Sessions run through nuxt-auth-utils, and nuxt-security sets the security headers.' },
       ],
       system: [
         { label: 'People', parts: ['Executives', 'Admin users'] },
-        { label: 'Front end', parts: ['Nuxt 4, Vue 3, TypeScript', 'shadcn-vue, Tailwind 4', 'Pinia'] },
+        { label: 'Front end', parts: ['Nuxt 4, Vue 3, TypeScript', 'shadcn-vue, Tailwind CSS 4', 'Pinia'] },
         { label: 'Inside', parts: ['Chart.js dashboards', 'TanStack tables', 'VeeValidate and Zod forms', 'nuxt-auth-utils sessions'] },
       ],
       plate: 'Spherical gas tanks and pipe racks at a coastal terminal, a tanker moored beyond at sunset; workers in hard hats walk the pier.',
@@ -368,7 +369,7 @@ export const projects: Project[] = [
   {
     id: 'starters',
     name: 'Company Nuxt starters',
-    years: '2023 – 2026',
+    years: '2022 – 2026',
     role: 'Author and maintainer',
     line: 'The base other teams at Outsourcify start their front ends from.',
     built: [
@@ -376,7 +377,7 @@ export const projects: Project[] = [
       'Nuxt 4 admin template with session auth and role-based access',
       'HTML-to-PDF microservice (sole author)',
     ],
-    stack: ['Nuxt 3/4', 'Tailwind', 'PrimeVue', 'Nuxt UI', 'Python (WeasyPrint)'],
+    stack: ['Nuxt 3/4', 'Tailwind CSS', 'PrimeVue', 'Nuxt UI', 'Python (WeasyPrint)'],
     numbers: ['7 client front ends built on it'],
     cv: [
       'A Nuxt 3 starter that 7 client front ends are built on, a Nuxt 4 admin template with role-based access, and an HTML-to-PDF microservice.',
@@ -387,7 +388,7 @@ export const projects: Project[] = [
     name: 'AUGUR river-discharge app',
     years: '2026',
     role: 'Infrastructure and DevOps',
-    line: 'Moved a Swiss hydrology app to new infrastructure without losing the way back.',
+    line: 'Moved a Swiss hydrology app to new infrastructure, with a rollback route for the cutover.',
     built: [
       'Rebuilt an isolated staging environment and handed it over',
       'Audited production against staging before planning the move',
@@ -420,7 +421,7 @@ export const sideProjects = [
     onCv: true,
     years: '2026',
     line: 'Turns rendered video scenes into a finished CapCut project: timeline, captions from the audio, music bed.',
-    stack: ['Python', 'ffmpeg', 'Whisper'],
+    stack: ['Python', 'FFmpeg', 'Whisper'],
     link: 'https://rachon.gumroad.com/l/scenedraft',
     plate: {
       id: 'scenedraft',
@@ -442,7 +443,7 @@ export const sideProjects = [
     name: 'Forwwward Solutions',
     years: '2025 – 2026',
     line: 'My own small web agency brand, now paused. Site rebuilt from Nuxt to Astro.',
-    stack: ['Nuxt 4', 'Astro', 'Tailwind'],
+    stack: ['Nuxt 4', 'Astro', 'Tailwind CSS'],
     plate: {
       id: 'forwwward',
       alt: 'A small design studio after hours: a drafting table under a lamp, geometric posters pinned on a cork wall, a typewriter on the desk and a coat left on the chair.',
@@ -455,7 +456,7 @@ export const timeline = [
   { year: '2018', text: 'Explore Chiang Rai tourism website and app; Outsourcify’s own site' },
   { year: '2019', text: 'Ounifi e-book and video library ecosystem' },
   { year: '2020', text: 'Start of the Mae Fah Luang University registration platform' },
-  { year: '2021', text: 'E-sport organisation platform; recruitment SaaS' },
+  { year: '2021', text: 'E-sport organization platform; recruitment SaaS' },
   { year: '2022', text: 'Plani Travel: main developer for two years' },
   { year: '2023', text: 'Central-bank systems as technical lead; company Nuxt starter' },
   { year: '2024', text: 'Jewelry ERP; international metadata editor' },
@@ -471,7 +472,7 @@ export const skills = [
   { name: 'Python and Flask', level: 2 },
   { name: 'Architecture: multi-tenant SaaS, BFF, microservices', level: 2 },
   { name: 'Production: deploys, incidents, cutovers', level: 2 },
-  { name: 'AI coding agents (Claude Code, Codex, Gemini)', level: 2 },
+  { name: 'AI coding agents (Claude Code, Codex, Gemini)', level: 3 },
   { name: 'AWS', level: 1 },
   { name: 'Cloudflare', level: 1 },
   { name: 'DigitalOcean', level: 1 },
@@ -479,7 +480,7 @@ export const skills = [
 ]
 
 export const skillGroups = [
-  { label: 'Every day', level: 3 },
-  { label: 'Often', level: 2 },
+  { label: 'Skills I use every day', level: 3 },
+  { label: 'Skills I use often', level: 2 },
   { label: 'Working knowledge', level: 1 },
 ].map((g) => ({ ...g, items: skills.filter((s) => s.level === g.level).map((s) => s.name) }))

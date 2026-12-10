@@ -8,7 +8,7 @@ useHead({ title: 'Itsarachon Puansak (Khom), portfolio' })
 useSeoMeta({ robots: 'noindex' }) // the print layout is the PDF's source, not a page for search results
 const studies = projects.filter((p) => p.study)
 const more = projects.filter((p) => !p.study)
-const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' : 'Client case study')
+const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' : 'Project page')
 </script>
 
 <template>
@@ -19,7 +19,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
       </h1>
       <div>
         <p class="band display">
-          <template v-for="s in sectors" :key="s"><span>{{ s }}</span><span class="dot" /></template>
+          <span class="run"><span v-for="s in sectors" :key="s" class="item">{{ s }}</span></span>
         </p>
         <div class="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t pt-3">
           <span>{{ profile.name }}, {{ profile.title }}</span>
@@ -34,7 +34,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
         <div class="space-y-1 text-muted">
           <p>{{ profile.title }}.</p>
           <p>{{ profile.location }}.</p>
-          <p>{{ profile.education }}. Speaks {{ profile.languages }}.</p>
+          <p>{{ profile.education }}. Speaks {{ profile.languages.replace(', ', ' and ') }}.</p>
         </div>
       </div>
       <div class="col-span-5 flex flex-col justify-between">
@@ -47,7 +47,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
         <div class="space-y-3">
           <div v-for="g in skillGroups" :key="g.label">
             <h2 class="text-muted">{{ g.label }}</h2>
-            <p>{{ g.items.join(', ') }}</p>
+            <p>{{ g.items.join('; ') }}</p>
           </div>
         </div>
       </div>
@@ -65,9 +65,9 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
             <dt class="text-muted">Years</dt>
             <dd>{{ p.years }}</dd>
           </div>
-          <div class="col-span-2">
+          <div v-if="p.numbers.length" class="col-span-2">
             <dt class="text-muted">In numbers</dt>
-            <dd>{{ p.numbers.join(', ') }}</dd>
+            <dd>{{ p.numbers.join('; ') }}</dd>
           </div>
         </dl>
       </header>
@@ -106,7 +106,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
 
     <section class="sheet grid grid-cols-2 gap-x-10">
       <div>
-        <h2 class="display section">More client work</h2>
+        <h2 class="display section">More work</h2>
         <div v-for="p in more" :key="p.id" class="entry">
           <h3 class="font-bold">{{ p.name }}</h3>
           <p class="text-muted">{{ p.role }}, {{ p.years }}</p>
@@ -158,19 +158,32 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
 .sheet:last-child {
   break-after: auto;
 }
+/* The band's list: a dot leads every item, the row is pulled left by one dot and its two gaps (1.48em), and the band
+   cuts off what sticks out of its text box. So a dot sits between two items and never starts or ends a line,
+   wherever the list wraps. */
 .band {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25em 0.6em;
+  overflow: clip;
+  overflow-clip-margin: content-box;
   padding: 0.5em 0.6em;
   border-block: 1px solid var(--color-ink);
   background: var(--color-lilac);
   font-size: 15pt;
 }
-.dot {
+.run {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.25em;
+  margin-left: -1.48em;
+}
+.item {
+  display: flex;
+  align-items: center;
+}
+.item::before {
+  content: '';
   width: 0.28em;
   height: 0.28em;
+  margin: 0 0.6em;
   background: var(--color-ink);
 }
 .pitch {

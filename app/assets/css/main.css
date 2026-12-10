@@ -32,7 +32,7 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: 106.25%; /* 17px at the browser's usual 16px, and larger for a reader who set it larger */
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -95,11 +95,26 @@
    so the one colour goes grey (the pictures are black and white already); the film gate, dark corners and grain are
    that component's overlay. */
 @media screen {
+  /* While the card that offers the newsreel is up, the page ends with room for it: the footer's last row scrolls
+     clear of the card, and a link that takes the focus is not left under it. */
+  html.newsreel-card {
+    scroll-padding-bottom: 13rem;
+  }
+  html.newsreel-card body {
+    padding-bottom: 13rem;
+  }
   html.newsreel {
     --color-lilac: #c6c6c1;
+    --color-muted: #43464c; /* darker, so grey text keeps 4.5:1 under the grain and in the dark corners */
+    scroll-padding-bottom: 5rem; /* a link that takes the focus scrolls clear of the bar in the corner */
   }
   html.newsreel body {
-    padding-bottom: 4.5rem; /* room for the bar in the corner, so it never sits on the footer's last line */
+    padding-bottom: 7rem; /* room for the bar, two rows on the narrowest phones, so it never sits on the footer */
+  }
+  @media (min-width: 640px) {
+    html.newsreel body {
+      padding-bottom: 4.5rem;
+    }
   }
 }
 

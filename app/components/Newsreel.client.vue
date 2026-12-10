@@ -9,11 +9,18 @@ const offer = ref(false)
 const muted = ref(false)
 const out = shallowRef<GainNode | null>(null) // everything the film plays goes through this one volume
 const ask = useState('newsreel', () => 0) // the footer button
-const hold = computed(() => Number(route.query.newsreel) || -1) // ?newsreel=12.5 holds the film at 12.5 s, silent: one frame to look at
+const proof = useState('proof', () => false) // press-proof mode (PressProof.vue), which has an Esc of its own
+// ?newsreel=12.5 holds the film at 12.5 s, silent: one frame to look at. Any other value only opens the card.
+const hold = computed(() => {
+  const q = route.query.newsreel
+  const n = typeof q === 'string' && q.trim() ? Number(q) : NaN
+  return Number.isFinite(n) && n >= 0 ? n : -1
+})
 const root = ref<HTMLElement>()
 const skip = ref<HTMLElement>()
 const bar = ref<HTMLElement>()
 let offerTimer: ReturnType<typeof setTimeout> | undefined
+let settled = false // the card has been answered, or the film played: do not offer it again
 
 // Film grain as a small tile, made here once: nothing to download.
 function grain() {
@@ -29,21 +36,37 @@ function grain() {
   return `url(${c.toDataURL()})`
 }
 
+// The volume. Made inside the click: a browser only lets sound start from one.
+function volume() {
+  let ctx: AudioContext | undefined
+  try {
+    ctx = new AudioContext()
+    ctx.resume().catch(() => {}) // iOS starts it suspended even here
+    const gain = new GainNode(ctx, { gain: muted.value ? 0 : 1 })
+    gain.connect(ctx.destination)
+    return gain
+  } catch {
+    ctx?.close().catch(() => {})
+    return null // no sound device, or no Web Audio: the film runs silent
+  }
+}
+
+// Answered once, by playing or by "No thanks": the card stays away for the rest of the visit, reloads included.
+function settle() {
+  disarm()
+  settled = true
+  offer.value = false
+  try {
+    sessionStorage.setItem('newsreel-off', '1')
+  } catch {} // storage blocked: the card stays away until the next full load
+}
+
 function play() {
   if (state.value === 'show') return
   settle()
-  offer.value = false
   const html = document.documentElement
   if (!html.style.getPropertyValue('--grain')) html.style.setProperty('--grain', grain())
-  if (hold.value < 0)
-    try {
-      // Made inside the click: a browser only lets sound start from one.
-      const ctx = new AudioContext()
-      ctx.resume() // iOS starts it suspended even here
-      const gain = new GainNode(ctx, { gain: muted.value ? 0 : 1 })
-      gain.connect(ctx.destination)
-      out.value = gain
-    } catch {} // no sound device, or no Web Audio: the film runs silent
+  if (hold.value < 0) out.value = volume()
   state.value = 'show'
 }
 
@@ -53,84 +76,109 @@ function end(next: 'look' | 'idle') {
   if (gain) {
     const ctx = gain.context as AudioContext
     gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1) // fade: a cut would click
-    setTimeout(() => ctx.close(), 700)
+    setTimeout(() => ctx.close().catch(() => {}), 700)
   }
   state.value = next
 }
 
-function dismiss() {
-  offer.value = false
-  try {
-    sessionStorage.setItem('newsreel-off', '1')
-  } catch {} // storage blocked: the card stays away until the next full load
+// The card, the stage and the bar sit last in the page, after the footer. When one goes away with the keyboard focus
+// in it, the focus moves to its neighbour, the footer's Newsreel button, so it is not dropped at the top of the page.
+// Focus that was elsewhere stays where it was, and so does the unseen focus a mouse click leaves on a button: handed
+// on, the visitor's next Space would start the film they had just declined.
+function leave(change: () => void) {
+  const from = document.activeElement
+  const held = !!from && !!root.value?.contains(from) && from.matches(':focus-visible')
+  change()
+  if (held) nextTick(() => document.querySelector<HTMLElement>('[data-newsreel]')?.focus({ preventScroll: true }))
 }
+const dismiss = () => leave(settle)
+const back = () => leave(() => (state.value = 'idle'))
 
 // What each state does to the page around this component.
 function apply(s: typeof state.value) {
   const html = document.documentElement
   html.classList.toggle('newsreel', s === 'look')
   html.style.overflow = s === 'show' ? 'hidden' : ''
-  // While the film runs the page under it is out of reach: Tab and screen readers stay with Sound and Skip.
+  // While the film runs the page under it is out of reach: Tab and screen readers stay with Mute and Skip.
   for (const c of Array.from(root.value?.parentElement?.children ?? [])) if (c !== root.value) (c as HTMLElement).inert = s === 'show'
 }
-watch(state, (s, was) => {
+// While the card is up the page ends with room for it (main.css), so it never sits on the footer's last links.
+watchEffect(() => document.documentElement.classList.toggle('newsreel-card', offer.value && state.value === 'idle'))
+watch(state, (s) => {
   apply(s)
-  nextTick(() => (s === 'show' ? skip.value : was === 'show' && s === 'look' ? bar.value?.querySelector('a') : null)?.focus({ preventScroll: true }))
+  nextTick(() => (s === 'show' ? skip.value : s === 'look' ? bar.value?.querySelector('a') : null)?.focus({ preventScroll: true }))
 })
 watch(muted, (m) => out.value?.gain.setTargetAtTime(m ? 0 : 1, out.value.context.currentTime, 0.03))
 watch(ask, play, { flush: 'sync' }) // still inside the footer button's click, for the sound
-watch(
-  () => route.path,
-  () => state.value === 'show' && end('idle'),
-)
 // The film failed to load or broke: give the page back.
-onErrorCaptured(() => {
-  if (state.value === 'show') end('idle')
+onErrorCaptured((e) => {
+  if (state.value !== 'show') return
+  console.error(e)
+  leave(() => end('idle'))
+  return false
 })
 
 function onKey(e: KeyboardEvent) {
+  // Esc answers the card, unless press-proof mode is on: that Esc closes the proof, and the next one the card.
+  if (e.key === 'Escape' && offer.value && state.value === 'idle' && !proof.value) dismiss()
   if (state.value !== 'show') return
   if (e.key === 'Escape') end('look')
   // The page's own G (press proof) and Esc must not fire under the film.
   if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') e.stopImmediatePropagation()
 }
 
-// The offer is settled once it has been shown, or once the film has been played some other way.
-function settle() {
+// The card offers the film on the home page only: a case study is being read, and it would interrupt. A wide screen
+// gets it after six seconds or a scroll; a phone only after a scroll, so it never covers the first screen's pitch and
+// buttons.
+function disarm() {
   removeEventListener('scroll', onScroll)
   clearTimeout(offerTimer)
 }
 function showOffer() {
-  settle()
+  disarm()
   offer.value = true
 }
 const onScroll = () => scrollY > 400 && showOffer()
-
-onMounted(() => {
-  addEventListener('keydown', onKey, true)
-  // A link to ?newsreel opens the card at once. It still takes a click: sound cannot start without one.
-  if (route.query.newsreel !== undefined) return showOffer()
+function arm() {
+  disarm()
+  if (settled || route.path !== '/') return
   try {
     if (sessionStorage.getItem('newsreel-off')) return
   } catch {}
   addEventListener('scroll', onScroll, { passive: true })
-  offerTimer = setTimeout(showOffer, 6000)
+  if (matchMedia('(min-width: 640px)').matches) offerTimer = setTimeout(showOffer, 6000)
+}
+watch(
+  () => route.path,
+  () => {
+    if (state.value === 'show') end('idle')
+    offer.value = false
+    arm()
+  },
+)
+
+onMounted(() => {
+  addEventListener('keydown', onKey, true)
+  // A link to ?newsreel opens the card at once. It still takes a click: sound cannot start without one.
+  if (route.query.newsreel !== undefined) showOffer()
+  else arm()
 })
 onBeforeUnmount(() => {
-  settle()
+  disarm()
   removeEventListener('keydown', onKey, true)
   end('idle')
   apply('idle')
+  document.documentElement.classList.remove('newsreel-card')
 })
 </script>
 
 <template>
   <div ref="root" class="print:hidden">
     <Transition name="rise">
-      <div v-if="offer && state === 'idle'" class="fixed right-4 bottom-4 z-40 w-[19rem] border bg-paper p-4">
+      <div v-if="offer && state === 'idle'" class="fixed right-4 bottom-4 z-40 w-[19rem] max-w-[calc(100vw-2rem)] border bg-paper p-4">
         <p class="display text-[1.7rem]">{{ copy.offer.title }}</p>
         <p class="mt-1">{{ copy.offer.text }}</p>
-        <div class="mt-3 flex items-center gap-3">
+        <div class="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" class="btn btn--solid whitespace-nowrap" @click="play">{{ copy.offer.play }}</button>
           <button type="button" class="whitespace-nowrap underline underline-offset-[0.2em]" @click="dismiss">{{ copy.offer.no }}</button>
         </div>
@@ -138,8 +186,8 @@ onBeforeUnmount(() => {
     </Transition>
 
     <Transition name="lights">
-      <div v-if="state === 'show'" class="stage fixed inset-0 z-[70] bg-black" role="dialog" aria-modal="true" :aria-label="copy.stage">
-        <p class="sr-only">{{ copy.described }}</p>
+      <div v-if="state === 'show'" class="stage fixed inset-0 z-[70] bg-black" role="dialog" aria-modal="true" :aria-label="copy.stage" aria-describedby="newsreel-about">
+        <p id="newsreel-about" class="sr-only">{{ copy.described }}</p>
         <LazyNewsreelShow :out="out" :hold="hold" @done="end('look')" />
         <div class="ctls absolute top-3 right-3 flex gap-2">
           <button v-if="out" type="button" class="ctl" @click="muted = !muted">{{ muted ? copy.soundOn : copy.soundOff }}</button>
@@ -154,7 +202,7 @@ onBeforeUnmount(() => {
         <!-- Tighter on a phone, so the three stay on one row. -->
         <a class="btn btn--solid max-sm:px-3" :href="`mailto:${profile.email}`">Email me</a>
         <button type="button" class="btn bg-paper max-sm:px-3" @click="play">{{ copy.replay }}</button>
-        <button type="button" class="btn bg-paper max-sm:px-3" @click="state = 'idle'">{{ copy.back }}</button>
+        <button type="button" class="btn bg-paper max-sm:px-3" @click="back">{{ copy.back }}</button>
       </div>
     </template>
   </div>
@@ -209,7 +257,7 @@ onBeforeUnmount(() => {
   outline-color: #ecece4;
 }
 /* The look that stays: a film gate around the window, dark corners and still grain. Nothing here moves, so the page
-   stays easy to read; main.css turns the lilac grey. */
+   stays easy to read; main.css turns the lilac grey and darkens the grey text to keep its contrast in the corners. */
 .look {
   position: fixed;
   inset: 8px;
@@ -217,7 +265,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
   border-radius: 20px;
   box-shadow: 0 0 0 60px #000;
-  background: radial-gradient(ellipse farthest-corner at center, transparent 66%, rgb(0 0 0 / 0.34) 100%);
+  background: radial-gradient(ellipse farthest-corner at center, transparent 66%, rgb(0 0 0 / 0.26) 100%);
 }
 .look::before {
   content: '';

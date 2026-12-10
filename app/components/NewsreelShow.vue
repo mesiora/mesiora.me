@@ -2,7 +2,7 @@
 import * as site from '~/data/site'
 import { MARCH, reel } from '~/newsreel/reel'
 
-// The film itself, loaded only when someone plays it. Newsreel.client.vue owns the stage around it (Sound, Skip) and
+// The film itself, loaded only when someone plays it. Newsreel.client.vue owns the stage around it (Mute, Skip) and
 // the volume everything here plays through.
 const props = defineProps<{ out: GainNode | null; hold: number }>()
 const emit = defineEmits<{ done: [] }>()
@@ -10,6 +10,7 @@ const emit = defineEmits<{ done: [] }>()
 const date = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())
 const { shots, length, music } = reel(site, date)
 const plates = shots.filter((s) => s.plate) // all mounted from the start, so each is loaded before its story
+const SIZES = '(orientation: portrait) 100vw, 133vh'
 const i = ref(0)
 const shot = computed(() => shots[i.value]!)
 const head = ref<HTMLElement>()
@@ -19,28 +20,29 @@ const progress = ref<HTMLElement>()
 let t0 = 0
 let hiddenAt = 0
 let raf = 0
-const now = () => (props.hold >= 0 ? props.hold : ((hiddenAt || performance.now()) - t0) / 1000)
+// A held frame past the end is the last frame, not the end of the film.
+const now = () => (props.hold >= 0 ? Math.min(props.hold, shots.at(-1)!.at) : ((hiddenAt || performance.now()) - t0) / 1000)
 function onVisible() {
-  const ctx = props.out?.context as AudioContext | undefined
-  if (document.hidden) {
-    hiddenAt = performance.now()
-    if (ctx?.state === 'running') ctx.suspend()
-  } else if (hiddenAt) {
+  if (document.hidden) hiddenAt ||= performance.now()
+  else if (hiddenAt) {
     t0 += performance.now() - hiddenAt
     hiddenAt = 0
-    if (ctx?.state === 'suspended') ctx.resume()
   }
+  // Asked for every time, so the last change of the tab wins even when it flips quickly.
+  const ctx = props.out?.context as AudioContext | undefined
+  if (ctx && ctx.state !== 'closed') (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {})
 }
 
 function frame() {
   const t = now()
   if (t >= length) return emit('done') // the last shot, the bare lamp, stays up while the stage fades
   let n = 0
-  while (t >= shots[n]!.at + shots[n]!.dur) n++
+  while (n < shots.length - 1 && t >= shots[n]!.at + shots[n]!.dur) n++
   i.value = n
   if (progress.value) progress.value.style.transform = `scaleX(${t / length})`
-  raf = requestAnimationFrame(frame)
+  if (props.hold < 0) raf = requestAnimationFrame(frame) // a held frame is drawn once, and again when its second changes
 }
+watch(() => props.hold, frame)
 
 // A head with no measured widths: the browser wraps it, this sets it at the largest size that still fits its box.
 function fit() {
@@ -61,6 +63,11 @@ watch(i, fit, { flush: 'post' })
 
 // Sound. The projector is made here from noise, 24 claw clicks a second; the march is a file, in from the masthead,
 // and the reel is cut to its beats (newsreel/reel.ts).
+const loading = new AbortController() // the march, if it is still on its way when the film ends
+watch(
+  () => props.out,
+  (out) => out || loading.abort(),
+)
 function sound(out: GainNode) {
   const ctx = out.context
   const start = ctx.currentTime
@@ -81,12 +88,14 @@ function sound(out: GainNode) {
   pop.start(start + two)
   pop.stop(start + two + 1 / 24)
 
-  fetch(MARCH)
+  fetch(MARCH, { signal: loading.signal })
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`march: ${r.status}`))))
     .then((b) => ctx.decodeAudioData(b))
     .then((march) => {
       const t = now()
-      const lamp = ctx.currentTime + shots.at(-1)!.at - t
+      const left = shots.at(-1)!.at - t
+      if (loading.signal.aborted || left <= 0) return // skipped meanwhile, or the film is all but over
+      const lamp = ctx.currentTime + left
       const stop = new GainNode(ctx) // at the bare lamp the film has run out, and the band with it
       stop.gain.setValueAtTime(1, lamp)
       stop.gain.linearRampToValueAtTime(0, lamp + 0.15)
@@ -99,6 +108,7 @@ function sound(out: GainNode) {
 
 onMounted(() => {
   t0 = performance.now()
+  if (document.hidden) onVisible() // opened in a tab already in the background: wait there
   if (props.out) sound(props.out)
   addEventListener('resize', fit)
   document.addEventListener('visibilitychange', onVisible)
@@ -106,6 +116,7 @@ onMounted(() => {
   fit()
 })
 onBeforeUnmount(() => {
+  loading.abort()
   cancelAnimationFrame(raf)
   removeEventListener('resize', fit)
   document.removeEventListener('visibilitychange', onVisible)
@@ -116,10 +127,18 @@ onBeforeUnmount(() => {
   <div class="film">
     <div class="reel-frame" aria-hidden="true">
       <div class="weave">
-        <picture v-for="p in plates" :key="p.plate" class="plate" :class="{ on: p === shot }">
-          <source type="image/avif" :srcset="`/plates/${p.plate}-768.avif 768w, /plates/${p.plate}-1152.avif 1152w`" sizes="(orientation: portrait) 100vw, 133vh" />
-          <!-- The pan steps 24 times a second, like the film it pretends to be. -->
-          <img :src="`/plates/${p.plate}-1152.webp`" alt="" decoding="async" :style="{ animationDuration: `${p.dur}s`, animationTimingFunction: `steps(${Math.round(p.dur * 24)})` }" />
+        <picture v-for="(p, n) in plates" :key="p.plate" class="plate" :class="{ on: p === shot }">
+          <source type="image/avif" :srcset="`/plates/${p.plate}-768.avif 768w, /plates/${p.plate}-1152.avif 1152w`" :sizes="SIZES" />
+          <!-- The first two pictures load ahead of the rest. The pan steps 24 times a second, like the film it pretends to be. -->
+          <img
+            :src="`/plates/${p.plate}-1152.webp`"
+            :srcset="`/plates/${p.plate}-768.webp 768w, /plates/${p.plate}-1152.webp 1152w`"
+            :sizes="SIZES"
+            alt=""
+            decoding="async"
+            :fetchpriority="n < 2 ? 'high' : 'low'"
+            :style="{ animationDuration: `${p.dur}s`, animationTimingFunction: `steps(${Math.round(p.dur * 24)})` }"
+          />
         </picture>
 
         <div v-if="shot.count" :key="shot.count" class="leader">
@@ -136,7 +155,11 @@ onBeforeUnmount(() => {
           <p v-if="shot.over" class="over">{{ shot.over }}</p>
           <div v-if="shot.head" ref="head" class="head display">
             <div class="set">
-              <span v-for="l in shot.head" :key="l.text" :class="{ fit: l.w }" :style="l.w ? { '--w': l.w } : undefined">{{ l.text }}</span>
+              <span v-for="l in shot.head" :key="l.text" :class="{ fit: l.w }" :style="l.w ? { '--w': l.w } : undefined">
+                <template v-if="l.w">{{ l.text }}</template>
+                <!-- Words never break at their own hyphen: "E-" alone at a line end reads badly. -->
+                <template v-for="(word, n) in l.text.split(' ')" v-else :key="n"><span class="whitespace-nowrap">{{ word }}</span>{{ ' ' }}</template>
+              </span>
             </div>
           </div>
           <p v-if="shot.body" class="body">{{ shot.body }}</p>
@@ -389,7 +412,7 @@ onBeforeUnmount(() => {
 .set {
   text-wrap: balance;
 }
-.set span {
+.set > span {
   display: block;
 }
 .body {
@@ -545,36 +568,37 @@ onBeforeUnmount(() => {
   opacity: 0;
   animation: flicker 0.46s steps(1) infinite;
 }
+/* Never darker than 4%: on a white frame that is a 9% change in luminance, under the 10% that counts as a flash. */
 @keyframes flicker {
   9% {
-    opacity: 0.05;
+    opacity: 0.025;
   }
   18% {
-    opacity: 0.01;
+    opacity: 0.005;
   }
   27% {
-    opacity: 0.07;
+    opacity: 0.035;
   }
   36% {
     opacity: 0;
   }
   45% {
-    opacity: 0.04;
+    opacity: 0.02;
   }
   55% {
-    opacity: 0.06;
-  }
-  64% {
-    opacity: 0.01;
-  }
-  73% {
     opacity: 0.03;
   }
+  64% {
+    opacity: 0.005;
+  }
+  73% {
+    opacity: 0.015;
+  }
   82% {
-    opacity: 0.08;
+    opacity: 0.04;
   }
   91% {
-    opacity: 0.02;
+    opacity: 0.01;
   }
 }
 .shade {
