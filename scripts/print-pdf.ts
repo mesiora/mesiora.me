@@ -51,5 +51,5 @@ try {
   }
 } finally {
   await site.close()
-  rmSync(profile, { recursive: true, force: true })
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }) // Windows frees it a moment after Chrome exits
 }

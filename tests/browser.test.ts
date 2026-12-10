@@ -81,11 +81,19 @@ before(async () => {
   for (const domain of ['Page', 'Runtime', 'Network']) await send(`${domain}.enable`)
 })
 after(async () => {
+  if (chrome) {
+    // Chrome is asked to quit by itself, so that its helper processes let go of the profile folder. Killed outright,
+    // they keep it locked for a moment on Windows. It is killed only if it does not go.
+    const gone = new Promise((ok) => chrome.once('exit', ok))
+    if (ws?.readyState === WebSocket.OPEN) void send('Browser.close')
+    await Promise.race([gone, sleep(5000)])
+    chrome.kill()
+  }
   ws?.close()
-  chrome?.kill()
   await site?.close()
-  await sleep(300) // Chrome lets go of its profile folder
-  if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 5 })
+  try {
+    if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
+  } catch {} // a folder left in the temp directory is no reason to fail the tests
 })
 
 test('a page does not fetch the film or its march until someone plays it', { skip }, async () => {
