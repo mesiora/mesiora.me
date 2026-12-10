@@ -9,9 +9,11 @@ https://mesiora-me.vercel.app; Vercel runs `pnpm generate` on every push to `mai
 | Command | Does |
 |---|---|
 | `pnpm dev` | local site at http://localhost:3000 |
+| `pnpm typecheck` | type-checks the app, the scripts and the tests |
 | `pnpm pdf` | rebuilds `public/khom-cv.pdf` and `public/khom-portfolio.pdf` from `/cv` and `/print` |
-| `pnpm test` | generates, then checks links, privacy, pictures, the newsreel's cuts and that both PDFs match the data |
-| `pnpm live` | after a push: checks the live site serves this build and every public file |
+| `pnpm test` | type-checks, generates, then checks links, privacy, pictures, the newsreel (also in a real browser) and both PDFs against the data |
+| `pnpm test:public` | the same without the three privacy tests: what a public checkout and GitHub Actions can run |
+| `pnpm live` | after a push: checks the live site serves this commit and every public file |
 
 ## Where things are
 
@@ -28,7 +30,8 @@ https://mesiora-me.vercel.app; Vercel runs `pnpm generate` on every push to `mai
 
 - Every tracked file is public. Nothing from career-data that is marked private goes in.
 - No invented facts or numbers. If it is unclear whether Khom built something himself or his team did, ask him.
-- Run `pnpm pdf` after any change to the data, then `pnpm test`; commit only when all of it passes.
+- Run `pnpm pdf` after any change to the data, then `pnpm test`; commit only when all of it passes. GitHub Actions
+  repeats the public checks on every push (`.github/workflows/checks.yml`).
 - Work on `main`. Commit your finished work; push only when Khom says so, then run `pnpm live`.
 - Taste, money and publishing are Khom's calls.
 
