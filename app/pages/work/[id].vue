@@ -68,7 +68,7 @@ useSeoMeta({ title, ogTitle: title, description: p.line, ogDescription: p.line }
     </section>
 
     <section class="grid gap-6 border-t px-5 py-14 sm:px-8 lg:grid-cols-12">
-      <h2 class="display text-[clamp(2.25rem,4.5vw,4rem)] lg:col-span-4">What I built</h2>
+      <h2 class="display text-[clamp(2.25rem,4.5vw,4rem)] lg:col-span-4">{{ p.team ? 'What we built' : 'What I built' }}</h2>
       <ul class="border-t lg:col-span-8">
         <li v-for="b in p.built" :key="b" class="border-b py-3 text-[1.15rem]">{{ b }}</li>
       </ul>

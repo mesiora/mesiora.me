@@ -75,7 +75,7 @@ const linkLabel = (url: string) => (url.includes('github.com') ? 'Public repo' :
         <div class="col-span-4">
           <h3 class="display label">The job</h3>
           <p class="job">{{ p.study!.job }}</p>
-          <h3 class="display label mt-4">What I built</h3>
+          <h3 class="display label mt-4">{{ p.team ? 'What we built' : 'What I built' }}</h3>
           <ul class="list-disc space-y-1 pl-4">
             <li v-for="b in p.built" :key="b">{{ b }}</li>
           </ul>

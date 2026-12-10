@@ -79,7 +79,7 @@ export const cvCopy = {
     'and builds the core of web platforms end to end: Symfony and API Platform back ends, Nuxt and Vue front ends, ' +
     'authentication, document and signing workflows, and the starters other teams build on. Takes platforms ' +
     'to production with Docker and Nginx. Works daily with AI coding agents (Claude Code, Codex, Gemini) and reviews their work before it ships.',
-  job: { title: 'Architect and Lead Web Developer', company: 'Outsourcify, Bangkok', years: '2015 – now' },
+  job: { title: 'Architect and Lead Web Developer', company: 'Outsourcify, Bangkok', years: '2016 – now' },
   duties: [
     'Led a small team (1–3 developers) and reviewed its work. Now owns two projects, writes the architecture and estimates for new ones, and guides developers across projects.',
     'Plans and reviews AI coding-agent work before it ships.',
@@ -97,7 +97,7 @@ export const cvCopy = {
     { label: 'AI tools', items: 'Claude Code, Codex, Gemini, custom agent skills' },
   ],
   earlier:
-    '2015 – 2021: a B2B marketplace for French suppliers (Symfony), a tourism website and app for Chiang Rai Province, ' +
+    '2016 – 2021: a B2B marketplace for French suppliers (Symfony), a tourism website and app for Chiang Rai Province, ' +
     'an e-book and video library, NGO and company WordPress sites, luxury-brand front ends.',
   writing: {
     title: 'The 8 Archetypes of Software Engineers Every Team Needs',
@@ -140,6 +140,7 @@ export type Project = {
   role: string
   line: string
   built: string[]
+  team?: true // the built list is the work of the team he led: its heading says "What we built"
   stack: string[]
   numbers: string[]
   cv: string[] // CV bullets: what was built, with the numbers
@@ -177,15 +178,15 @@ export const projects: Project[] = [
       job:
         'Mae Fah Luang University runs its semester on this platform: students register for courses, see their schedules and grades and message staff, and staff run the admin and the content. I have been its primary developer since 2020, with 80–97% of the commits in each repo.',
       notes: [
-        { title: 'One login in front of everything', text: 'Students and staff sign in once at the portal, then reach registration, STAT and 7+ other university apps. Every change to the login has to keep working for all of them.' },
+        { title: 'One login in front of everything', text: 'Students and staff sign in once at the portal, then reach registration, the statistics system and 7+ other university apps. Every change to the login has to keep working for all of them.' },
         { title: 'Changing it without breaking it', text: 'In 2026 I designed how the university’s OAuth sign-in can be added while the apps already behind the portal keep their JWT login. The design now waits on a proof of concept and on the university.' },
         { title: 'Six years on one platform', text: 'I have run it through every registration period since 2020, and in 2026 I also review other developers’ code on it.' },
       ],
-      systemNote: 'My team maintains the portal login, registration and STAT. The other apps only share the login.',
+      systemNote: 'My team maintains the portal login, registration and the statistics system. The other apps only share the login.',
       system: [
         { label: 'People', parts: ['Students', 'Staff'] },
         { label: 'Sign-in', parts: ['Portal login'] },
-        { label: 'We maintain', parts: ['Registration front end', 'Registration back end', 'STAT'] },
+        { label: 'We maintain', parts: ['Registration front end', 'Registration back end', 'Statistics system'] },
         { label: 'Same login', parts: ['7+ other university apps'] },
       ],
       plate: 'Registration day in a big university hall, seen from a balcony: students queue with paper forms at long tables stacked with index cards.',
@@ -236,15 +237,15 @@ export const projects: Project[] = [
     role: 'Main developer, API and front end',
     line: 'A SaaS platform for tailor-made travel agencies to build, price and sell trips.',
     built: [
-      'Three connected apps: back office, business API, white-label itinerary app',
+      'The back office and the business API, two of the product’s three apps',
       'Agency multi-tenancy with roles, feature flags, plans and branding',
       'Day-by-day itinerary builder priced from a live catalog',
       'Two-ledger accounting and Stripe subscriptions',
     ],
-    stack: ['Symfony', 'API Platform', 'Nuxt 3 → 4', 'MySQL', 'Stripe'],
+    stack: ['Symfony', 'API Platform', 'Nuxt 3', 'MySQL', 'Stripe'],
     numbers: ['2,619 commits (the largest share)', 'Back office in 4 languages'],
     cv: [
-      'Built a multi-tenant SaaS for tailor-made travel agencies: back office, business API and white-label itinerary app, with roles, feature flags, plans and branding per agency.',
+      'Built the back office and the business API of a multi-tenant SaaS for tailor-made travel agencies, with roles, feature flags, plans and branding per agency.',
       'Built the day-by-day itinerary builder priced from a live catalog, two-ledger accounting and Stripe subscriptions; back office in English, French, Korean and Thai. Largest contributor: 2,619 commits.',
     ],
     study: {
@@ -255,9 +256,10 @@ export const projects: Project[] = [
         { title: 'State machines for every trip', text: 'Inquiries, plans, itineraries, bookings and payments each move through explicit states, so a proposal becomes a booked trip and then a travel diary.' },
         { title: 'Money and languages', text: 'Accounting runs on two ledgers and agency plans are billed through Stripe. The back office is in English, French, Korean and Thai.' },
       ],
+      systemNote: 'The back office and the business API are my work. Colleagues built most of the itinerary app.',
       system: [
         { label: 'People', parts: ['Agency staff', 'Travelers', 'Suppliers'] },
-        { label: 'Apps', parts: ['Back office (Nuxt 3 → 4)', 'White-label itinerary app', 'Supplier confirmation links'] },
+        { label: 'Apps', parts: ['Back office (Nuxt 3)', 'White-label itinerary app', 'Supplier confirmation links'] },
         { label: 'API', parts: ['Business API (Symfony, API Platform, JWT)'] },
         { label: 'Services', parts: ['MySQL', 'Stripe', 'Inquiry-email scanning (IMAP)', 'PDF documents'] },
       ],
@@ -270,6 +272,7 @@ export const projects: Project[] = [
     name: 'Central-bank export and capital-flow systems',
     years: '2023 – 2025',
     role: 'Technical lead across six services',
+    team: true,
     line: 'Export monitoring and capital-flow management for a national central bank.',
     built: [
       'Microservice API with gateways for commercial banks, businesses and the central bank',
@@ -311,14 +314,14 @@ export const projects: Project[] = [
       'Moved the project from plain Vue to Nuxt 4 after the kickoff meeting',
     ],
     stack: ['Nuxt 4', 'TypeScript', 'shadcn-vue', 'Tailwind CSS 4', 'Pinia', 'Zod'],
-    numbers: ['753 commits in four months'],
+    numbers: ['753 commits in five months'],
     cv: [
-      'Admin and executive dashboards for an LNG terminal operator, built in four months (753 commits).',
+      'Admin and executive dashboards for an LNG terminal operator, built in five months (753 commits).',
       'Moved the project from plain Vue to Nuxt 4 after the kickoff meeting.',
     ],
     study: {
       job:
-        'PTT LNG operates an LNG terminal, and its executives needed an admin panel built around charts and statistics. In 2025 I built all the application code of that front end in four months.',
+        'PTT LNG operates an LNG terminal, and its executives needed an admin panel built around charts and statistics. In 2025 I built all the application code of that front end in five months.',
       notes: [
         { title: 'From plain Vue to Nuxt 4', text: 'The project started on a plain Vue setup. After the kickoff meeting I replaced it with Nuxt 4 and built every screen on that.' },
         { title: 'Dashboards for executives', text: 'Most of the work is charts and statistics dashboards (Chart.js), with TanStack data tables and forms validated by VeeValidate and Zod.' },
@@ -452,7 +455,7 @@ export const sideProjects = [
 ]
 
 export const timeline = [
-  { year: '2015', text: 'B2B marketplace for a French supplier network (Symfony)' },
+  { year: '2016', text: 'B2B marketplace for a French supplier network (Symfony)' },
   { year: '2018', text: 'Explore Chiang Rai tourism website and app; Outsourcify’s own site' },
   { year: '2019', text: 'Ounifi e-book and video library ecosystem' },
   { year: '2020', text: 'Start of the Mae Fah Luang University registration platform' },
